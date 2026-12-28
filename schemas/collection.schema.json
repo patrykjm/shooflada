@@ -46,6 +46,18 @@
       "default": "untested",
       "description": "Stan konkretnego egzemplarza. Brak pola oznacza, że sprzęt jest niesprawdzony."
     },
+    "serialNumber": {
+      "type": ["string", "null"],
+      "maxLength": 100
+    },
+    "customFields": {
+      "type": "object",
+      "maxProperties": 50,
+      "additionalProperties": false,
+      "patternProperties": {
+        "^field_[a-f0-9]{12}$": { "type": "string", "maxLength": 500 }
+      }
+    },
     "power": {
       "type": [
         "string",

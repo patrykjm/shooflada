@@ -1,3 +1,5 @@
+import { checkColumns, museumGroups, randomEntry } from './collection.js'
+import { manageColumns } from './columns.js'
 import { deviceType, hiddenType, typeIcon, typeOptions } from './types.js'
 import { conditionOf, matchesPower, statusLabels } from './condition.js'
 import { admin, localBar, notify, saveLocal } from './local.js'
@@ -13,6 +15,8 @@ async function main() {
     admin ? json('docs/example.json') : null,
   ])
   connect(config)
+  let columns = config.customColumns ?? []
+  checkColumns(columns)
   const asDisplay = (d) => ({
     source: d,
     id: d.id,
@@ -21,6 +25,8 @@ async function main() {
     year: d.year ?? null,
     kind: deviceType(d.type),
     ...conditionOf(d),
+    serialNumber: d.serialNumber || '',
+    customFields: d.customFields || {},
     description: d.description,
     art: keyFor(d) || 'missing',
     requested: d.model3d || null,
@@ -63,7 +69,6 @@ async function main() {
       if (!hiddenType(result.value.kind)) data.push(result.value)
     } else problems.push('collection/' + catalog.items[i] + '.json')
   })
-  const originalIds = new Set(catalog.items)
   let nextNumber = 1 + Math.max(0, ...catalog.items.map((id) => parseInt(id, 10)))
   const demo = sample && asDisplay(sample)
   const store = 'shooflada:' + location.pathname
@@ -76,9 +81,15 @@ async function main() {
     one = (s) => app.querySelector(s),
     many = (s) => Array.from(app.querySelectorAll(s))
   const icons = {
+    shuffle:
+      '<path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3.5M14 9c1.5-2 2-3 4-3h3m-3-3 3 3-3 3"/>',
+    museum: '<path d="M2 9l10-6 10 6zM3 21h18M5 12v6m4.5-6v6m5-6v6m4.5-6v6"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M11 11h1v5m-1 0h2M12 7.5h.01"/>',
+    columns: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-16v16"/>',
     databank:
       '<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4M3 12h4M3 17h4M10 8h6M10 12h4M10 16h6"/>',
-    pocketPC: '<rect x="3" y="2" width="14" height="20" rx="2"/><path d="M6 5h8v10H6zM9 18.5h2M21 5v10l-1 2"/>',
+    pocketPC:
+      '<rect x="3" y="2" width="14" height="20" rx="2"/><path d="M6 5h8v10H6zM9 18.5h2M21 5v10l-1 2"/>',
     translator:
       '<path d="M2 5h12M8 2v3M5 8c1 4 4 6 7 8M12 5c-1 6-5 10-10 12M12 22l5-12 5 12M14 18h6"/>',
     download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
@@ -88,8 +99,6 @@ async function main() {
       '<path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14m-9 4v7m4-7v7"/>',
     stack:
       '<path d="M12 2 1.8 7.4 12 13l10.2-5.6z"/><path d="m2 12 10 5.4 10-5.4M2 16.7l10 5.4 10-5.4" fill="none"/>',
-    heart:
-      '<path d="M20.6 5.5a5.6 5.6 0 0 0-7.9 0l-.7.8-.8-.8a5.55 5.55 0 0 0-7.9 7.8L12 21.5l8.6-8.2a5.5 5.5 0 0 0 0-7.8Z"/>',
     plus: '<path stroke-width="2.8" d="M12 4v16M4 12h16"/>',
     search: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.4 5.4"/>',
     status: '<path d="M2 12h5l3-8 4 16 3-8h5"/>',
@@ -128,6 +137,12 @@ async function main() {
   })
   if (admin) {
     localBar()
+    one('.local-bar').insertAdjacentHTML(
+      'beforeend',
+      '<a class="sf-switch" href="./biblioteka/">Zarządzaj modelami</a><button type="button" class="sf-secondary" data-act="columns">' +
+        ico('columns', 16) +
+        'Własne kolumny</button>',
+    )
     one('.sf-top').insertAdjacentHTML(
       'beforeend',
       '<button class="sf-primary" data-act="new">' + ico('plus', 20) + 'Dodaj sprzęt</button>',
@@ -156,8 +171,6 @@ async function main() {
     kind: '',
     status: '',
     order: 'recent',
-    favorites: false,
-    hearts: [],
     list: false,
     page: 0,
     opened: 0,
@@ -168,33 +181,25 @@ async function main() {
     localFile = null,
     localURL = '',
     view = 'gallery',
+    section = 'all',
     results = [],
     amount = 8
   const query = one('#sf-q'),
     grid = one('#sf-items'),
     pager = one('#sf-page'),
-    stat = one('#sf-stat'),
-    heading = one('.sf-heading h1')
+    stat = one('#sf-stat')
   const changes = { era: 'Dekada', make: 'Marka', kind: 'Typ', status: 'Stan' }
   const byId = (id) => data.find((d) => d.id === id)
 
   function restorePreferences() {
     try {
       const prefs = JSON.parse(localStorage.getItem(store) || '{}')
-      if (Array.isArray(prefs.hearts))
-        state.hearts = prefs.hearts.filter((id) => originalIds.has(id))
       state.list = Boolean(prefs.list)
     } catch {}
   }
   function save() {
     try {
-      localStorage.setItem(
-        store,
-        JSON.stringify({
-          hearts: state.hearts.filter((id) => originalIds.has(id)),
-          list: state.list,
-        }),
-      )
+      localStorage.setItem(store, JSON.stringify({ list: state.list }))
     } catch {}
   }
   const decade = (d) => (d.year ? Math.floor(d.year / 10) * 10 + '' : '?')
@@ -215,6 +220,10 @@ async function main() {
       .replace(/ł/g, 'l')
       .replace(/[ -]/g, '')
   function options() {
+    for (const button of many('[data-act=random]')) {
+      button.disabled = !data.length
+      button.title = data.length ? '' : 'Kolekcja jest pusta'
+    }
     for (const [k, name] of Object.entries(changes)) {
       const sel = one('#sf-' + k)
       if (k === 'kind') {
@@ -236,37 +245,46 @@ async function main() {
     }
   }
   function show(screen) {
+    if (view === 'museum' && screen !== view) {
+      museumObserver?.disconnect()
+      one('#sf-timeline').replaceChildren()
+    }
     if (screen !== view) {
       window.scrollTo(0, 0)
     }
     view = screen
-    document.title =
-      'SHOOFLADA · ' +
-      (screen === 'add' ? 'Dodaj sprzęt' : state.favorites ? 'Ulubione' : 'Moja kolekcja')
+    const titles = {
+      gallery: 'Moja kolekcja',
+      museum: 'Muzeum',
+      about: 'O projekcie',
+      add: 'Edycja kolekcji',
+      item: 'Egzemplarz',
+    }
+    document.title = 'SHOOFLADA · ' + titles[screen]
     many('[data-screen]').forEach((el) => {
       el.hidden = el.dataset.screen !== screen
     })
-    for (const k of ['all', 'fav'])
-      one('[data-act="' + k + '"]').setAttribute(
-        'aria-current',
-        screen !== 'add' && state.favorites === (k === 'fav') ? 'page' : 'false',
-      )
-    if (admin) one('.sf-top [data-act="new"]').disabled = screen === 'add' && !draft
+    for (const button of many('nav [data-act]')) {
+      button.setAttribute('aria-current', section === button.dataset.act ? 'page' : 'false')
+    }
+    if (admin) one('.sf-top [data-act="new"]').disabled = screen === 'add'
   }
-  function like(d) {
-    const on = state.hearts.includes(d.id)
+  function attributes(d) {
+    return [
+      ['Numer seryjny', d.serialNumber],
+      ...columns.map(({ id, label }) => [label, d.customFields[id]]),
+    ].filter(([, v]) => v)
+  }
+  function listFields(d) {
+    if (!state.list) return ''
+    const filled = attributes(d)
+    if (!filled.length) return ''
     return (
-      '<button class="sf-like" data-act="like" data-id="' +
-      d.id +
-      '" aria-label="' +
-      (on ? 'Usuń z ulubionych' : 'Dodaj do ulubionych') +
-      ' – ' +
-      title(d) +
-      '" aria-pressed="' +
-      on +
-      '">' +
-      ico('heart', 19) +
-      '</button>'
+      '<span class="sf-list-fields">' +
+      filled
+        .map(([label, value]) => '<span><b>' + safe(label) + '</b> ' + safe(value) + '</span>')
+        .join('') +
+      '</span>'
     )
   }
   function sprite(d) {
@@ -330,13 +348,13 @@ async function main() {
       name +
       '</span>' +
       chip(d) +
+      listFields(d) +
       '</span><span class="sf-meta"><span>' +
       ico(glyph(d), 15) +
       safe(d.kind) +
       '</span><time>' +
       (d.year || '—') +
       '</time></span></span></button>' +
-      like(d) +
       '</article>'
     )
   }
@@ -372,6 +390,7 @@ async function main() {
     pager.hidden = numPages <= 1
   }
   function gallery() {
+    section = 'all'
     show('gallery')
     if (query.value !== state.q) query.value = state.q
     for (const k of Object.keys(changes)) {
@@ -392,16 +411,16 @@ async function main() {
     one('#sf-order-txt').textContent = sort.selectedOptions[0]?.text || 'Najnowsze'
     one('[data-act="grid"]').setAttribute('aria-pressed', String(!state.list))
     one('[data-act="list"]').setAttribute('aria-pressed', String(state.list))
-    heading.textContent = state.favorites ? 'Ulubione' : 'Moja kolekcja'
-    const set = data.filter((d) => !state.favorites || state.hearts.includes(d.id))
     const needle = lower(state.q)
-    results = set.filter(
+    results = data.filter(
       (d) =>
         (!state.era || decade(d) === state.era) &&
         (!state.make || d.make === state.make) &&
         (!state.kind || d.kind === state.kind) &&
         (!state.status || d.status === state.status) &&
         (lower(d.id).includes(needle) ||
+          lower(String(d.serialNumber)).includes(needle) ||
+          Object.values(d.customFields).some((value) => lower(String(value)).includes(needle)) ||
           matchesPower(d.power, state.q) ||
           lower(d.make + d.model + (d.art === 'nintendo_game-boy-advance' ? ' gba' : '')).includes(
             needle,
@@ -422,7 +441,7 @@ async function main() {
     const filtering = !!(state.era || state.kind || state.make || state.status || state.q)
     stat.hidden = !filtering
     stat.firstElementChild.textContent = 'Wyniki wyszukiwania (' + results.length + ')'
-    one('#sf-count').textContent = set.length
+    one('#sf-count').textContent = data.length
     amount = Number(getComputedStyle(one('main')).getPropertyValue('--amount')) || 8
     const pages = Math.ceil(results.length / amount)
     state.page = Math.max(0, Math.min(pages - 1, state.page))
@@ -434,15 +453,15 @@ async function main() {
     if (!results.length)
       grid.innerHTML =
         '<div class="sf-empty">' +
-        ico(filtering ? 'search' : 'heart', 34) +
+        ico('search', 34) +
         '<h2>' +
-        (filtering ? 'Brak pasujących urządzeń' : 'Nie masz jeszcze ulubionych') +
+        'Brak pasujących urządzeń' +
         '</h2><button class="sf-secondary" data-act="' +
         (filtering ? 'clear' : 'all') +
         '">' +
         (filtering ? 'Pokaż wszystkie' : 'Przejdź do kolekcji') +
         '</button></div>'
-    if (!data.length && !filtering && !state.favorites) {
+    if (!data.length && !filtering) {
       grid.innerHTML =
         '<div class="sf-empty">' +
         ico('stack', 34) +
@@ -462,9 +481,73 @@ async function main() {
   const back = () =>
     '<button class="sf-back" data-act="back">' +
     ico('back') +
-    (state.favorites ? 'Wróć do ulubionych' : 'Wróć do kolekcji') +
+    (section === 'museum' ? 'Wróć do muzeum' : 'Wróć do kolekcji') +
     '</button>'
-  function viewer(d, isDraft = false) {
+  function museum() {
+    section = 'museum'
+    show('museum')
+    const timeline = one('#sf-timeline')
+    const groups = museumGroups(data)
+    results = [...groups.values()].flat()
+    timeline.innerHTML =
+      [...groups]
+        .map(
+          ([decade, items]) =>
+            `<section class="sf-era">
+        <h2><span>${decade ? decade + '–' + (decade + 9) : 'Rok nieustalony'}</span></h2>
+        <ol>${items
+          .map(
+            (d) => `<li>
+          <button class="sf-exhibit" data-act="open" data-id="${d.id}">
+            ${d.year ? '<time>' + d.year + '</time>' : ''}
+            <span class="sf-mini" style="${surface(d)}">${sprite(d)}</span>
+            <span class="sf-exhibit-copy"><strong>${title(d)}</strong>${chip(d)}</span>
+            <span class="sf-exhibit-type">${ico(glyph(d), 16)}${safe(d.kind)}</span>
+            ${ico('right', 18)}
+          </button>
+        </li>`,
+          )
+          .join('')}</ol>
+      </section>`,
+        )
+        .join('') || '<p class="sf-empty">W muzeum nie ma jeszcze egzemplarzy.</p>'
+    if (!('IntersectionObserver' in window)) return renderArt(timeline)
+    // Only load the 3D assets near the visible part of a long timeline.
+    museumObserver?.disconnect()
+    museumObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting) {
+            renderArt(entry.target)
+            museumObserver.unobserve(entry.target)
+          }
+      },
+      { rootMargin: '250px' },
+    )
+    timeline.querySelectorAll('.sf-mini').forEach((el) => museumObserver.observe(el))
+  }
+  let museumObserver
+  function goBack() {
+    const id = state.opened
+    release()
+    state.opened = 0
+    if (section === 'museum' && view === 'item') {
+      museum()
+      one('#sf-timeline [data-id="' + id + '"]')?.focus()
+    } else gallery()
+  }
+  function drawRandom() {
+    const item = randomEntry(data, state.opened)
+    if (!item) {
+      gallery()
+      return
+    }
+    section = 'random'
+    results = data
+    openEntry(item.id)
+    window.scrollTo(0, 0)
+  }
+  function viewer(d) {
     const accessible = title(d)
     const body = d.art
       ? '<canvas role="img" aria-label="Obracany model ' +
@@ -487,7 +570,6 @@ async function main() {
       '">' +
       body +
       (d.art ? '<span class="sf-id sf-step">' + ico('box', 16) + ' 3D</span>' : '') +
-      (isDraft ? '' : like(d)) +
       '</div>' +
       (d.art
         ? '<div class="sf-note">' + ico('turn', 17) + 'Przeciągnij, aby obrócić model</div>'
@@ -537,7 +619,7 @@ async function main() {
     download(d.id + '.json', JSON.stringify(d.source, null, 2) + '\n', 'application/json')
   }
   function actions(d) {
-    const modelLink = libraryPage(d.art)
+    const modelLink = admin && libraryPage(d.art)
     const glb = '<button hidden data-real data-act="glb">' + ico('box') + 'Pobierz GLB</button>'
     const library = modelLink
       ? '<a hidden data-real href="' +
@@ -767,8 +849,9 @@ async function main() {
     state.opened = d.id
     if (!keep) state.yaw = 0
     const pos = results.findIndex((v) => v.id === d.id)
-    if (pos >= 0) state.page = Math.floor(pos / amount)
-    const row = (name, value) => '<div><dt>' + name + '</dt><dd>' + safe(value) + '</dd></div>'
+    if (section === 'all' && pos >= 0) state.page = Math.floor(pos / amount)
+    const row = (name, value) =>
+      '<div><dt>' + safe(name) + '</dt><dd>' + safe(value) + '</dd></div>'
     const stepper =
       results.length > 1 && pos >= 0
         ? '<div class="sf-steps"><span>' +
@@ -788,7 +871,13 @@ async function main() {
     details.innerHTML =
       '<div class="sf-between">' +
       back() +
-      stepper +
+      (section === 'random'
+        ? data.length > 1
+          ? '<button class="sf-reroll" data-act="random">' +
+            ico('shuffle') +
+            'Losuj ponownie</button>'
+          : ''
+        : stepper) +
       '</div><div class="sf-detail">' +
       viewer(d) +
       '<article class="sf-copy">' +
@@ -806,6 +895,9 @@ async function main() {
       statusMark(d.status, true) +
       '</dd></div>' +
       row('Zasilanie', d.power || 'Brak danych') +
+      attributes(d)
+        .map(([label, value]) => row(label, value))
+        .join('') +
       '</dl>' +
       actions(d) +
       '</article></div><section class="sf-book" aria-label="Notatki do egzemplarza ' +
@@ -884,6 +976,15 @@ async function main() {
         <input name="power" type="text" maxlength="180" value="${safe(d.power)}" placeholder="Np. 2 × AAA lub 1 × LR44 + panel słoneczny">
       </label>`
   }
+  function renderFields(form, values) {
+    const container = form.querySelector('.sf-custom')
+    container.innerHTML = columns
+      .map(
+        ({ id, label }) =>
+          `<label class="sf-span">${safe(label)}<input name="${id}" type="text" maxlength="500" value="${safe(values[id])}"></label>`,
+      )
+      .join('')
+  }
   function edit(sample, existing = null) {
     if (!admin) return
     const serial = existing ? parseInt(existing.id, 10) : nextNumber
@@ -928,7 +1029,7 @@ async function main() {
       '</p><div class="sf-detail' +
       (!draft.art && !draft.url ? ' no-photo' : '') +
       '">' +
-      (draft.art || draft.url ? viewer(draft, true) : '') +
+      (draft.art || draft.url ? viewer(draft) : '') +
       '<form class="sf-form" novalidate>' +
       textInput('Marka', 'make') +
       textInput('Model', 'model') +
@@ -936,6 +1037,12 @@ async function main() {
       new Date().getFullYear() +
       '"></label><label>Typ<select name="kind" required></select></label>' +
       conditionFields(draft) +
+      `<label class="sf-span"><span>Numer seryjny <span class="sf-opt">(opcjonalnie)</span></span>
+        <input name="serialNumber" type="text" maxlength="100" value="${safe(draft.serialNumber)}" placeholder="Np. A00123456">
+      </label>
+      <div class="sf-custom"></div>
+      <div class="sf-span sf-custom-actions"><button type="button" data-act="columns">${ico('columns', 16)} Własne kolumny</button>
+      <p>Po publikacji również numer seryjny i własne pola będą publiczne.</p></div>` +
       '<label class="sf-span">Krótki opis<textarea name="description" placeholder="Opisz sprzęt w dwóch lub trzech zdaniach." required maxlength="1200">' +
       safe(draft.description) +
       '</textarea></label><p class="sf-span sf-error" role="alert" hidden></p><div class="sf-between sf-span"><button type="button" data-act="back">Anuluj</button><button class="sf-primary" type="button">' +
@@ -944,6 +1051,7 @@ async function main() {
       '</button></div></form></div>'
     attachViewer(addition, draft)
     const form = addition.querySelector('form')
+    renderFields(form, draft.customFields || {})
     if (existing) {
       addition.querySelector('.sf-back').dataset.act = 'cancel-item'
       form.querySelector('[data-act=back]').dataset.act = 'cancel-item'
@@ -1002,6 +1110,11 @@ async function main() {
         return
       }
       const id = makeId(serial, fields.make, fields.model)
+      const customFields = { ...existing?.customFields }
+      for (const { id } of columns) {
+        if (fields[id]) customFields[id] = fields[id]
+        else delete customFields[id]
+      }
       const value = {
         $schema: '../schemas/collection.schema.json',
         id,
@@ -1011,6 +1124,8 @@ async function main() {
         type: fields.kind,
         status: fields.status,
         power: fields.power || null,
+        serialNumber: fields.serialNumber || null,
+        ...(Object.keys(customFields).length ? { customFields } : {}),
         description: fields.description,
         model3d: fields.model3d || null,
         tint: draft.tint,
@@ -1030,17 +1145,19 @@ async function main() {
       if (existing) {
         data[data.indexOf(existing)] = entry
         forget(existing.id)
-        state.hearts = state.hearts.map((key) => (key === existing.id ? id : key))
       } else {
         data.unshift(entry)
         nextNumber++
       }
       records.set(id, entry.notes)
-      originalIds.add(id)
       release()
       options()
-      state = { ...startState, hearts: state.hearts, list: state.list }
-      gallery()
+      if (section === 'museum') results = [...museumGroups(data).values()].flat()
+      else if (section === 'random') results = data
+      else {
+        state = { ...startState, list: state.list }
+        gallery()
+      }
       openEntry(id)
       save()
       notify('Zapisano lokalnie · ' + id)
@@ -1051,7 +1168,6 @@ async function main() {
     records.delete(id)
     undo.delete(id)
     drafts.delete(id)
-    originalIds.delete(id)
   }
   async function removeEntry(d) {
     if (
@@ -1072,7 +1188,6 @@ async function main() {
     }
     forget(d.id)
     data.splice(data.indexOf(d), 1)
-    state.hearts = state.hearts.filter((id) => id !== d.id)
     state.opened = 0
     release()
     clearFilters()
@@ -1105,6 +1220,19 @@ async function main() {
     if (!b || b.disabled) return
     const act = b.dataset.act,
       id = b.dataset.id
+    if (admin && act === 'columns') {
+      const form = addition.querySelector('form')
+      const pending = form ? Object.fromEntries(new FormData(form)) : {}
+      const used = (key) =>
+        Boolean(pending[key]?.trim()) || data.some((d) => Boolean(d.customFields[key]))
+      manageColumns(columns, used, (updated) => {
+        columns = updated
+        if (view === 'gallery') gallery()
+        if (view === 'item') openEntry(state.opened, true)
+        if (form) renderFields(form, pending)
+      })
+      return
+    }
     if (admin && act === 'edit-item') {
       edit(false, byId(state.opened))
       return
@@ -1135,10 +1263,18 @@ async function main() {
         })
       return
     }
-    if (['home', 'all', 'fav'].includes(act)) {
+    if (act === 'random') {
+      release()
+      drawRandom()
+    } else if (act === 'museum' || act === 'about') {
+      release()
+      state.opened = 0
+      section = act
+      if (act === 'museum') museum()
+      else show('about')
+    } else if (['home', 'all'].includes(act)) {
       release()
       clearFilters()
-      state.favorites = act === 'fav'
       state.opened = 0
       gallery()
     } else if (act === 'grid' || act === 'list') {
@@ -1150,34 +1286,10 @@ async function main() {
     } else if (act === 'page') {
       state.page = Number(b.dataset.page)
       gallery()
-    } else if (act === 'like') {
-      const was = state.hearts.includes(id)
-      state.hearts = was ? state.hearts.filter((i) => i !== id) : [...state.hearts, id]
-      if (view === 'gallery' && state.favorites) gallery()
-      else {
-        b.setAttribute('aria-pressed', String(!was))
-        b.setAttribute(
-          'aria-label',
-          (was ? 'Dodaj do ulubionych' : 'Usuń z ulubionych') +
-            ' – ' +
-            byId(id).make +
-            ' ' +
-            byId(id).model,
-        )
-        if (view === 'item' && state.favorites && was) {
-          const next = details.querySelector('.sf-steps')
-          if (next) next.hidden = true
-        } else if (view === 'item' && state.favorites) {
-          const next = details.querySelector('.sf-steps')
-          if (next) next.hidden = false
-        }
-      }
     } else if (act === 'open' || act === 'copy') {
       openEntry(id, act === 'copy')
     } else if (act === 'back') {
-      release()
-      state.opened = 0
-      gallery()
+      goBack()
     } else if (act === 'prev' || act === 'next') {
       const target =
         results[results.findIndex((v) => v.id === state.opened) + (act === 'prev' ? -1 : 1)]
@@ -1185,6 +1297,7 @@ async function main() {
     } else if (act === 'rotate' || act === 'reset') {
       if (turning) turning(act === 'rotate' ? Number(b.dataset.deg) : null)
     } else if (admin && act === 'new') {
+      section = 'all'
       addScreen()
     } else if (act === 'choose') {
       addition.querySelector('input[type=file]').click()
@@ -1195,11 +1308,9 @@ async function main() {
     save()
   })
   app.addEventListener('keydown', (e) => {
-    if (e.target.matches('input,textarea,select')) return
+    if (e.target.closest('dialog') || e.target.matches('input,textarea,select')) return
     if (e.key === 'Escape' && view !== 'gallery') {
-      release()
-      state.opened = 0
-      gallery()
+      goBack()
       save()
     } else if (
       view === 'item' &&
@@ -1219,14 +1330,14 @@ async function main() {
         query.clientWidth < 198
           ? 'Szukaj…'
           : query.clientWidth < 270
-            ? 'Szukaj sprzętu lub baterii…'
-            : 'Szukaj marki, modelu, ID lub baterii…'
+            ? 'Szukaj sprzętu lub numeru…'
+            : 'Szukaj marki, modelu, numeru seryjnego…'
   }).observe(query)
   new ResizeObserver(() => {
     const n = Number(getComputedStyle(one('main')).getPropertyValue('--amount')) || 8
     if (n === amount) return
     state.page = Math.floor(
-      (view === 'item'
+      (view === 'item' && section === 'all'
         ? Math.max(
             0,
             results.findIndex((d) => d.id === state.opened),
