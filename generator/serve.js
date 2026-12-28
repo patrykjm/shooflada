@@ -18,6 +18,7 @@ const types = {
   '.json': 'application/json',
   '.glb': 'model/gltf-binary',
   '.woff2': 'font/woff2',
+  '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
 }

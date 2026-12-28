@@ -34,7 +34,6 @@ async function main() {
         tint: index % 8,
       }
     })
-  const originalIds = new Set(catalog.models.map((m) => m.id))
   const store = 'shooflada-models:' + location.pathname
   document.getElementById('initial').hidden = true
   const app = document.getElementById('shooflada'),
@@ -43,7 +42,8 @@ async function main() {
   const icons = {
     databank:
       '<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4M3 12h4M3 17h4M10 8h6M10 12h4M10 16h6"/>',
-    pocketPC: '<rect x="3" y="2" width="14" height="20" rx="2"/><path d="M6 5h8v10H6zM9 18.5h2M21 5v10l-1 2"/>',
+    pocketPC:
+      '<rect x="3" y="2" width="14" height="20" rx="2"/><path d="M6 5h8v10H6zM9 18.5h2M21 5v10l-1 2"/>',
     translator:
       '<path d="M2 5h12M8 2v3M5 8c1 4 4 6 7 8M12 5c-1 6-5 10-10 12M12 22l5-12 5 12M14 18h6"/>',
     link: '<path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7L11 5m3 6a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"/>',
@@ -54,8 +54,6 @@ async function main() {
     download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
     stack:
       '<path d="M12 2 1.8 7.4 12 13l10.2-5.6z"/><path d="m2 12 10 5.4 10-5.4M2 16.7l10 5.4 10-5.4" fill="none"/>',
-    heart:
-      '<path d="M20.6 5.5a5.6 5.6 0 0 0-7.9 0l-.7.8-.8-.8a5.55 5.55 0 0 0-7.9 7.8L12 21.5l8.6-8.2a5.5 5.5 0 0 0 0-7.8Z"/>',
     plus: '<path stroke-width="2.8" d="M12 4v16M4 12h16"/>',
     search: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.4 5.4"/>',
     calendar:
@@ -113,8 +111,6 @@ async function main() {
     make: '',
     kind: '',
     order: 'featured',
-    favorites: false,
-    hearts: [],
     list: false,
     page: 0,
     opened: 0,
@@ -127,28 +123,19 @@ async function main() {
   const query = one('#sf-q'),
     grid = one('#sf-items'),
     pager = one('#sf-page'),
-    stat = one('#sf-stat'),
-    heading = one('.sf-heading h1')
+    stat = one('#sf-stat')
   const changes = { make: 'Marka', kind: 'Typ', layout: 'Układ' }
   const byId = (id) => data.find((d) => d.id === id)
 
   function restorePreferences() {
     try {
       const prefs = JSON.parse(localStorage.getItem(store) || '{}')
-      if (Array.isArray(prefs.hearts))
-        state.hearts = prefs.hearts.filter((id) => originalIds.has(id))
       state.list = Boolean(prefs.list)
     } catch {}
   }
   function save() {
     try {
-      localStorage.setItem(
-        store,
-        JSON.stringify({
-          hearts: state.hearts.filter((id) => originalIds.has(id)),
-          list: state.list,
-        }),
-      )
+      localStorage.setItem(store, JSON.stringify({ list: state.list }))
     } catch {}
   }
   const lower = (s) =>
@@ -176,31 +163,11 @@ async function main() {
       window.scrollTo(0, 0)
     }
     view = screen
-    document.title = 'SHOOFLADA · ' + (state.favorites ? 'Ulubione' : 'Biblioteka modeli')
+    document.title = 'SHOOFLADA · ' + 'Biblioteka modeli'
     many('[data-screen]').forEach((el) => {
       el.hidden = el.dataset.screen !== screen
     })
-    for (const k of ['all', 'fav'])
-      one('[data-act="' + k + '"]').setAttribute(
-        'aria-current',
-        state.favorites === (k === 'fav') ? 'page' : 'false',
-      )
-  }
-  function like(d) {
-    const on = state.hearts.includes(d.id)
-    return (
-      '<button class="sf-like" data-act="like" data-id="' +
-      d.id +
-      '" aria-label="' +
-      (on ? 'Usuń z ulubionych' : 'Dodaj do ulubionych') +
-      ' – ' +
-      title(d) +
-      '" aria-pressed="' +
-      on +
-      '">' +
-      ico('heart', 19) +
-      '</button>'
-    )
+    one('nav [data-act="all"]').setAttribute('aria-current', 'page')
   }
   function sprite(d) {
     return (
@@ -255,7 +222,6 @@ async function main() {
       '</span><b class="bytes">' +
       bytesLabel(d) +
       '</b></span></span></button>' +
-      like(d) +
       '</article>'
     )
   }
@@ -311,10 +277,8 @@ async function main() {
     one('#sf-order-txt').textContent = sort.selectedOptions[0]?.text || 'Polecane'
     one('[data-act="grid"]').setAttribute('aria-pressed', String(!state.list))
     one('[data-act="list"]').setAttribute('aria-pressed', String(state.list))
-    heading.textContent = state.favorites ? 'Ulubione' : 'Biblioteka modeli'
-    const set = data.filter((d) => !state.favorites || state.hearts.includes(d.id))
     const needle = lower(state.q)
-    results = set.filter(
+    results = data.filter(
       (d) =>
         (!state.layout || d.layout === state.layout) &&
         (!state.make || d.make === state.make) &&
@@ -331,7 +295,7 @@ async function main() {
     const filtering = !!(state.layout || state.kind || state.make || state.q)
     stat.hidden = !filtering
     stat.firstElementChild.textContent = 'Wyniki wyszukiwania (' + results.length + ')'
-    one('#sf-count').textContent = set.length
+    one('#sf-count').textContent = data.length
     amount = Number(getComputedStyle(one('main')).getPropertyValue('--amount')) || 8
     const pages = Math.ceil(results.length / amount)
     state.page = Math.max(0, Math.min(pages - 1, state.page))
@@ -343,9 +307,9 @@ async function main() {
     if (!results.length)
       grid.innerHTML =
         '<div class="sf-empty">' +
-        ico(filtering ? 'search' : 'heart', 34) +
+        ico('search', 34) +
         '<h2>' +
-        (filtering ? 'Brak pasujących modeli' : 'Nie masz jeszcze ulubionych') +
+        'Brak pasujących modeli' +
         '</h2><button class="sf-secondary" data-act="' +
         (filtering ? 'clear' : 'all') +
         '">' +
@@ -361,10 +325,7 @@ async function main() {
   }
   const details = one('[data-screen="item"]')
   const back = () =>
-    '<button class="sf-back" data-act="back">' +
-    ico('back') +
-    (state.favorites ? 'Wróć do ulubionych' : 'Wróć do biblioteki') +
-    '</button>'
+    '<button class="sf-back" data-act="back">' + ico('back') + 'Wróć do biblioteki' + '</button>'
   function viewer(d) {
     return `<div><div class="sf-hero sf-swatch" style="${surface(d)}">
     <canvas role="img" aria-label="Obracany model ${title(d)}"></canvas>
@@ -372,7 +333,7 @@ async function main() {
       <button aria-label="Obróć w lewo" data-act="rotate" data-deg="-30">${ico('left')}</button>
       <button aria-label="Przywróć ustawienie początkowe" data-act="reset">${ico('turn', 20)}360°</button>
       <button aria-label="Obróć w prawo" data-act="rotate" data-deg="30">${ico('right')}</button>
-    </div><span class="sf-id sf-step">${ico('box', 16)} 3D</span>${like(d)}
+    </div><span class="sf-id sf-step">${ico('box', 16)} 3D</span>
    </div><div class="sf-note">${ico('turn', 17)}Przeciągnij, aby obrócić model</div></div>`
   }
   let turning = null
@@ -483,7 +444,6 @@ async function main() {
     if (id && byId(id)) {
       if (!results.some((d) => d.id === id)) {
         clearFilters()
-        state.favorites = false
         gallery()
       }
       openEntry(id)
@@ -548,9 +508,8 @@ async function main() {
       })
       return
     }
-    if (['home', 'all', 'fav'].includes(act)) {
+    if (['home', 'all'].includes(act)) {
       clearFilters()
-      state.favorites = act === 'fav'
       closeDetails()
     } else if (act === 'grid' || act === 'list') {
       state.list = act === 'list'
@@ -561,28 +520,6 @@ async function main() {
     } else if (act === 'page') {
       state.page = Number(b.dataset.page)
       gallery()
-    } else if (act === 'like') {
-      const was = state.hearts.includes(id)
-      state.hearts = was ? state.hearts.filter((i) => i !== id) : [...state.hearts, id]
-      if (view === 'gallery' && state.favorites) gallery()
-      else {
-        b.setAttribute('aria-pressed', String(!was))
-        b.setAttribute(
-          'aria-label',
-          (was ? 'Dodaj do ulubionych' : 'Usuń z ulubionych') +
-            ' – ' +
-            byId(id).make +
-            ' ' +
-            byId(id).model,
-        )
-        if (view === 'item' && state.favorites && was) {
-          const next = details.querySelector('.sf-steps')
-          if (next) next.hidden = true
-        } else if (view === 'item' && state.favorites) {
-          const next = details.querySelector('.sf-steps')
-          if (next) next.hidden = false
-        }
-      }
     } else if (act === 'open') {
       location.hash = id
     } else if (act === 'back') {

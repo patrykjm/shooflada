@@ -1,13 +1,25 @@
-import { readLibrary, checkEntry, path } from './validate.js'
+import { readLibrary, checkEntry, path, read } from './validate.js'
 import { assertCurrent, serialize, saveFiles } from './files.js'
+import { checkValues } from '../js/collection.js'
 
 export function applyEdit({ action, before, value }) {
+  const config = read('config.json')
+  const columns = config.customColumns ?? []
+  if (action === 'columns') {
+    assertCurrent(columns, before)
+    checkValues(readLibrary().items, value)
+    saveFiles([[path('config.json'), serialize({ ...config, customColumns: value })]])
+    return { customColumns: value }
+  }
   if (!['create', 'update', 'delete'].includes(action)) throw Error('Nieznana operacja.')
   const { items } = readLibrary()
   const creating = action === 'create',
     deleting = action === 'delete'
   if (!creating) checkEntry(before)
-  if (!deleting) checkEntry(value)
+  if (!deleting) {
+    checkEntry(value)
+    checkValues([value], columns)
+  }
   const id = creating ? value.id : before.id
   const current = items.find((item) => item.id === id)
   assertCurrent(current, creating ? null : before)
@@ -15,7 +27,8 @@ export function applyEdit({ action, before, value }) {
   const changes = []
   if (!deleting) {
     const number = Number.parseInt(value.id, 10)
-    if (!creating && number !== Number.parseInt(id, 10)) throw Error('Nie zmieniaj numeru egzemplarza.')
+    if (!creating && number !== Number.parseInt(id, 10))
+      throw Error('Nie zmieniaj numeru egzemplarza.')
     if (rest.some((item) => Number.parseInt(item.id, 10) === number))
       throw Error('Numer jest zajęty. Odśwież stronę.')
     rest.push(value)

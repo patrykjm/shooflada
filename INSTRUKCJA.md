@@ -7,8 +7,23 @@ Ta wersja zawiera dziewięć egzemplarzy 001–009 i 33 modele. Nie trzeba impor
 1. Zainstaluj Node.js LTS w wersji co najmniej 20. Do pracy z GitHubem z własnego komputera zainstaluj także Git.
 2. Otwórz terminal w katalogu projektu. W systemie Windows możesz w pasku adresu Eksploratora wpisać `cmd` i nacisnąć Enter.
 3. Uruchom `node start.mjs`. Pierwszy start wymaga internetu. Terminal pozostaw otwarty.
-4. Wejdź na [stronę kolekcji](http://127.0.0.1:4173/). Przełączaj widoki przez **Kolekcja** i **Modele 3D**. Oba panele działają pod tym samym adresem i portem.
+4. Wejdź na [stronę kolekcji](http://127.0.0.1:4173/). W pasku **Panel lokalny** znajdziesz **Zarządzaj modelami** i **Własne kolumny**.
 5. Użyj Ctrl+C, aby zakończyć pracę serwera.
+
+## Nawigacja
+
+- **Kolekcja** pozwala przełączać siatkę i listę. Szukaj po marce, modelu, ID, zasilaniu, numerze seryjnym lub wartości własnego pola.
+- **Losowy egzemplarz** losuje spośród wszystkich egzemplarzy, niezależnie od filtrów. Gdy jest ich więcej niż jeden, **Losuj ponownie** wybierze inny.
+- **Muzeum** pokazuje urządzenia według roku produkcji i grupuje je w dekady. Przy tym samym roku decyduje numer wpisu. Na końcu jest sekcja **Rok nieustalony**.
+- **O projekcie** zawiera krótki opis. Tekst możesz zmienić w sekcji `data-screen="about"` pliku `index.html`.
+
+## Własne kolumny i numer seryjny
+
+1. W panelu lokalnym kliknij **Własne kolumny**. Wpisz nazwę pierwszego pola, np. „Kraj produkcji”. Następne pola utworzysz przez **Dodaj kolumnę**. Kliknij **Zapisz kolumny**.
+2. Otwórz kartę urządzenia i wybierz **Edytuj sprzęt**. Uzupełnij **Numer seryjny** oraz dowolne własne pola i kliknij **Zapisz zmiany**. Możesz też dodać kolumnę bez wychodzenia z formularza. Definicje kolumn są zapisywane niezależnie od egzemplarza.
+3. Po zapisie uzupełnione pola widać na karcie i w widoku listy. Są tekstowe, dzięki czemu numer 00042 zachowa początkowe zera. Puste pola są ukryte.
+4. Nazwy obowiązują dla całej kolekcji. Możesz zmienić nazwę bez utraty wartości. Aby usunąć kolumnę, najpierw wyczyść jej wartości w egzemplarzach. Limit wynosi 50 kolumn, 60 znaków w nazwie, 500 w wartości i 100 w numerze seryjnym.
+5. Przy publikacji uwzględnij plik `config.json` z nazwami i identyfikatorami kolumn oraz zmienione pliki `collection/*.json`. Po publikacji numery seryjne, notatki i własne pola będą dostępne publicznie.
 
 ## Dodawanie i edycja
 
@@ -16,7 +31,7 @@ Wybierz **Dodaj sprzęt**. Uzupełnij markę, model, typ i opis. Rok produkcji p
 
 Jeśli w bibliotece istnieje właściwa marka i model, SHOOFLADA dopasuje grafikę automatycznie. Możesz też wskazać konkretne ID modelu. Różne egzemplarze mogą mieć tę samą grafikę oraz odrębne notatki, stan i zasilanie. Brak pliku GLB powoduje wyświetlenie bryły zastępczej.
 
-W zakładce **Modele 3D** wybierz **Dodaj model**. Możesz wczytać recepturę model.json albo edytować szablon. Po zapisie strona generuje GLB oraz aktualizuje indeks biblioteki. Odśwież otwartą wcześniej kartę kolekcji, aby zobaczyć nową grafikę.
+Wybierz **Zarządzaj modelami → Dodaj model**. Możesz wczytać recepturę model.json albo edytować szablon. Po zapisie strona generuje GLB oraz aktualizuje indeks biblioteki. Odśwież otwartą wcześniej kartę kolekcji, aby zobaczyć nową grafikę.
 
 ## Pierwsza publikacja
 
@@ -47,7 +62,7 @@ Przy pracy na kilku komputerach lub z Codexem synchronizuj repozytorium przed ed
 
 ```sh
 git status
-git add collection catalog.json biblioteka/models biblioteka/catalog.json
+git add collection catalog.json config.json biblioteka/models biblioteka/catalog.json
 git diff --cached --stat
 git commit -m "Aktualizacja kolekcji i modeli"
 git push

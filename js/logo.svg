@@ -1,9 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><g fill="#211e2c">
-          <path d="M4 4h6V2h14v4h5v5h3v19h-3v2H3v-2H1V11h3z"/>
-          <path fill="#b9a2ff" d="M6 6h6V4h10v6H6z"/>
-          <path fill="#ffb346" d="M4 13h8v3h9v-3h9v15H4z"/>
-          <path fill="#ff713c" d="M4 19h26v9H4zm2 9h22v2H6z"/>
-          <path fill="#fff5c9" d="M6 14h5v2H6zM9 10V8h18v3H19v3h-5v-3H9z"/>
-          <path d="M11 20h12v6H11z"/><path fill="#fff5c9" d="M13 22h8v2h-8z"/>
-        </g>
-        </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="416" viewBox="0 0 1440 416" stroke-linejoin="round" stroke-linecap="round" role="img" aria-labelledby="name">
+<title id="name">SHOOFLADA</title>
+<desc>Wysunięta szuflada z frontem z liter kroju Furnitur VF, Alexey Atapin.</desc>
+<path d="M62 210L195 22L1362 22L1369 210Z" fill="#ff844e" stroke="#211f33" stroke-width="20" fill-rule="evenodd"/>
+<path d="M111 207L212 57L1334 57L1335 207Z" fill="#d9562e" stroke="#211f33" stroke-width="13" fill-rule="evenodd"/>
+<path d="M212 57L1334 57L1335 207L246 207Z" fill="#fa7740" stroke="#211f33" stroke-width="12" fill-rule="evenodd"/>
+<path d="M20 184H570Q720 225 870 184H1420L1412 393H69Z" fill="#211f33" stroke="#211f33" stroke-width="16" fill-rule="evenodd"/>
+<path d="M186.98 253.1L81.31 253.1L87.92 276.44L192.98 276.44L218.28 375L83 375L74.22 344.92L113.17 344.92L104.57 314.39L65.31 314.39L36 214L176.95 214Z" fill="#fff2cd" fill-rule="evenodd"/>
+<path d="M189.38 214L238.22 214L247.99 254.48L291.56 254.48L282.23 214L330.33 214L365.49 375L321.93 375L309.42 320.56L263.95 320.56L277.09 375L230.22 375Z" fill="#fff2cd" fill-rule="evenodd"/>
+<path d="M483.71 214L512.71 375L377.43 375L342.76 214ZM408.3 336.33L464.91 336.33L451.58 266.44L393.96 266.44Z" fill="#fff2cd" fill-rule="evenodd"/>
+<path d="M637.09 214L659.92 375L524.65 375L496.15 214ZM557 336.33L613.6 336.33L602.96 266.44L545.33 266.44Z" fill="#fff2cd" fill-rule="evenodd"/>
+<path d="M790.47 214L795.95 266.9L708.53 266.9L711.44 290.09L798.35 290.09L803.16 336.6L710.26 336.6L715.15 375L671.86 375L649.53 214Z" fill="#fff2cd" fill-rule="evenodd"/>
+<path d="M819.08 375L802.91 214L863.31 214L871.3 307.54L930.29 307.54L927.04 261.3L946.94 261.3L954.35 375Z" fill="#fff2cd" fill-rule="evenodd"/>
+<path d="M1097.24 214L1101.57 375L1049.78 375L1047.97 330.28L1018.65 330.28L1020.79 375L966.29 375L956.29 214ZM1018.19 296.08L1047.77 296.08L1046.38 261.3L1016.53 261.3Z" fill="#fff2cd" fill-rule="evenodd"/>
+<path d="M1230.48 214L1230.24 252.71L1250.18 252.71L1249.1 347.25L1228.98 347.25L1228.81 375L1113.51 375L1109.67 214ZM1207.18 345.74L1207.22 271.56L1165.82 271.56L1166.55 345.74Z" fill="#fff2cd" fill-rule="evenodd"/>
+<path d="M1404 214L1396 375L1344.21 375L1345.83 330.28L1316.5 330.28L1315.22 375L1260.72 375L1263.05 214ZM1318.67 296.08L1348.25 296.08L1349.52 261.3L1319.67 261.3Z" fill="#fff2cd" fill-rule="evenodd"/>
+</svg>

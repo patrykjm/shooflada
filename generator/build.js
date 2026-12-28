@@ -1,7 +1,9 @@
+import { checkValues } from '../js/collection.js'
 import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises'
 import { build } from 'esbuild'
-import { path, readLibrary } from './validate.js'
+import { path, readLibrary, read } from './validate.js'
 const { items } = readLibrary()
+checkValues(items, read('config.json').customColumns ?? [])
 const catalog = { version: 1, items: items.map((item) => item.id) }
 await writeFile(path('catalog.json'), JSON.stringify(catalog, null, 2) + '\n')
 console.log(items.length + ' egzemplarzy')

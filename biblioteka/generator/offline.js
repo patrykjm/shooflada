@@ -30,13 +30,15 @@ const font = text('../vendor/font.css').replace(
     readFileSync(path('..', 'vendor', name)).toString('base64') +
     ')',
 )
-const logo = 'data:image/svg+xml;base64,' + readFileSync(path('js/logo.svg')).toString('base64')
+const logo = 'data:image/svg+xml;base64,' + readFileSync(path('../js/logo.svg')).toString('base64')
+const icon = 'data:image/png;base64,' + readFileSync(path('../js/favicon.png')).toString('base64')
 const licenses = ['vendor/OFL-DM-Sans.txt', 'vendor/LICENSE-Three.txt']
   .map((f) => text('../' + f))
   .join('\n')
 const page = text('index.html')
   .replace(/<a class="sf-switch".*?<\/a>/, '')
-  .replace('./js/logo.svg', logo)
+  .replace('../js/favicon.png', icon)
+  .replaceAll('../js/logo.svg', logo)
   .replace('<link rel="stylesheet" href="../vendor/font.css">', () => '<style>' + font + '</style>')
   .replace(
     '<link rel="stylesheet" href="./js/style.css">',

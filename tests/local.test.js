@@ -66,3 +66,24 @@ test('Kolekcja i biblioteka korzystają z jednego serwera i poprawnych ścieżek
     assert.equal(Buffer.from(await glb.arrayBuffer()).toString('ascii', 0, 4), 'glTF')
   }
 })
+
+test('Błędne i nieaktualne definicje kolumn nie zmieniają konfiguracji', async (t) => {
+  const base = await server(t, true)
+  const html = await (await fetch(base)).text()
+  const token = html.match(/name="shooflada-admin" content="([^"]+)"/)[1]
+  const original = readFileSync(path('config.json'), 'utf8')
+  const columns = JSON.parse(original).customColumns ?? []
+  const post = (before) =>
+    fetch(base + '/_local/save', {
+      method: 'POST',
+      headers: { origin: base, 'content-type': 'application/json', 'x-shooflada': token },
+      body: JSON.stringify({
+        action: 'columns',
+        before,
+        value: [{ id: 'field_123456abcdef', label: 'Marka' }],
+      }),
+    })
+  assert.equal((await post(null)).status, 409)
+  assert.equal((await post(columns)).status, 400)
+  assert.equal(readFileSync(path('config.json'), 'utf8'), original)
+})

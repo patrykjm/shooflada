@@ -7,15 +7,22 @@ Kolekcja urządzeń i biblioteka obrotowych modeli 3D w jednym repozytorium. Str
 Zainstaluj Node.js w wersji LTS (minimum 20). W katalogu głównym uruchom `node start.mjs`. Przy pierwszym starcie skrypt pobierze zależności przez npm.
 
 - [Kolekcja](http://127.0.0.1:4173/) — dodawanie sprzętu, ocena stanu, zasilanie i notatki.
-- [Modele 3D](http://127.0.0.1:4173/biblioteka/) — przeglądanie, import receptur JSON i generowanie GLB.
+- [Zarządzaj modelami](http://127.0.0.1:4173/biblioteka/) — przeglądanie, import receptur JSON i generowanie GLB.
 
 Uruchom `node start.mjs --preview`, aby obejrzeć wersję bez edycji. Zatrzymaj serwer skrótem Ctrl+C. Zapis w lokalnym panelu aktualizuje pliki na dysku. Po wypchnięciu zmian na gałąź publikowaną przez GitHub Pages zaktualizuje się również strona.
+
+## Kolekcja i panel lokalny
+
+Na stronie są cztery zakładki — Kolekcja, Losowy egzemplarz, Muzeum i O projekcie. Muzeum dzieli wpisy na dekady według roku produkcji. Nieznane roczniki trafiają na koniec.
+
+Kliknij **Własne kolumny**, aby dodać pola tekstowe do formularzy wszystkich urządzeń. Numer seryjny jest wbudowany. Wyszukiwarka obejmuje oba rodzaje danych. Wypełnione pola są widoczne na kartach i w widoku listy. Po publikacji ich wartości są publiczne.
 
 ## Pliki
 
 | Ścieżka | Zawartość |
 | --- | --- |
-| `collection/<id>.json` | Jeden egzemplarz, jego stan, rok produkcji, zasilanie i notatki |
+| `collection/<id>.json` | Jeden egzemplarz, jego stan, rok produkcji, zasilanie, notatki, opcjonalny `serialNumber` i wartości `customFields` |
+| `config.json` | Adres biblioteki i opcjonalne definicje kolumn w `customColumns` |
 | `catalog.json` | Lista identyfikatorów egzemplarzy |
 | `biblioteka/models/<id>/` | Receptura model.json i wygenerowany model.glb |
 | `biblioteka/catalog.json` | Indeks modeli |
