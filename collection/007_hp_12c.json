@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "007_hp_12c",
+  "brand": "HP",
+  "model": "12C",
+  "year": null,
+  "type": "Kalkulator",
+  "status": "working",
+  "power": "3 × LR44",
+  "description": "Poziomy kalkulator finansowy ze złotym panelem i charakterystycznym pionowym klawiszem ENTER. Działa w odwrotnej notacji polskiej i pozwala między innymi obliczać wysokość rat kredytu.",
+  "model3d": "hp_12c",
+  "tint": 2,
+  "notes": []
+}

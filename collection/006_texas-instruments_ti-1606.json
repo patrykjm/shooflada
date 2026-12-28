@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "006_texas-instruments_ti-1606",
+  "brand": "Texas Instruments",
+  "model": "TI-1606",
+  "year": null,
+  "type": "Kalkulator",
+  "status": "working",
+  "power": "Panel słoneczny",
+  "description": "Płaski kalkulator słoneczny z ośmiocyfrowym wyświetlaczem LCD. W górnym rzędzie znajdują się klawisze pamięci, a po prawej stronie wysoki klawisz dodawania zajmuje dwa rzędy.",
+  "model3d": "texas-instruments_ti-1606",
+  "tint": 4,
+  "notes": [
+    {
+      "date": "2026-12-27",
+      "text": "W oryginalnym pokrowcu, z instrukcją obsługi."
+    }
+  ]
+}

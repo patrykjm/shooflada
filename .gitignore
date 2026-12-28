@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+shooflada-offline.html
+*.tmp
+shooflada-modele-offline.html
+*.zip

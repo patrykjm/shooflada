@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "009_citizen_sdc-848",
+  "brand": "Citizen",
+  "model": "SDC-848",
+  "year": null,
+  "type": "Kalkulator",
+  "status": "working",
+  "power": "Panel słoneczny + 1 × bateria guzikowa (prawdopodobnie LR43)",
+  "description": "Dziesięciocyfrowy wyświetlacz można odchylić, żeby wygodniej odczytać wynik na biurku. Osobny klawisz MARK UP ułatwia wyliczanie ceny sprzedaży, a podwójne zero przyspiesza wpisywanie kwot.",
+  "model3d": "citizen_sdc-848",
+  "tint": 7,
+  "notes": []
+}

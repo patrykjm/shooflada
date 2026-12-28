@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "004_texas-instruments_ti-30-solar",
+  "brand": "Texas Instruments",
+  "model": "TI-30 Solar",
+  "year": null,
+  "type": "Kalkulator",
+  "status": "working",
+  "power": "Panel słoneczny",
+  "description": "W tej wersji TI-30 panel słoneczny zajmuje niemal całą szerokość obudowy nad ekranem LCD. Klawisz INV przełącza m.in. funkcje trygonometryczne na odwrotne, a żółta kolumna po prawej grupuje podstawowe działania.",
+  "model3d": "texas-instruments_ti-30-solar",
+  "tint": 5,
+  "notes": []
+}

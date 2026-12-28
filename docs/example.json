@@ -1,0 +1,13 @@
+{
+  "id": "026_casio_fx-991ex",
+  "brand": "Casio",
+  "model": "fx-991EX",
+  "year": null,
+  "type": "Kalkulator",
+  "status": "untested",
+  "power": "1 × LR44 + panel słoneczny",
+  "description": "Biały kalkulator z serii ClassWiz ma ciemny panel wokół wyświetlacza i ogniwo słoneczne. Na ekranie o dużej rozdzielczości można przeglądać tabele i zapisywać wzory z piętrowymi ułamkami.",
+  "model3d": "casio_fx-991ex",
+  "tint": 1,
+  "notes": []
+}
