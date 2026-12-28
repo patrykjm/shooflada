@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "001_sharp_el-862",
+  "brand": "Sharp",
+  "model": "EL-862",
+  "year": null,
+  "type": "Kalkulator",
+  "status": "working",
+  "power": "Panel słoneczny",
+  "description": "Kieszonkowy Sharp z serii Elsimate ma panel słoneczny nad ośmiocyfrowym wyświetlaczem. Cztery niebieskie klawisze w jednym rzędzie służą do obsługi pamięci.",
+  "model3d": "sharp_el-862",
+  "tint": 1,
+  "notes": [
+    {
+      "date": "2026-12-27",
+      "text": "W oryginalnym pokrowcu, z instrukcją obsługi."
+    }
+  ]
+}

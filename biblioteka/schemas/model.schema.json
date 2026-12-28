@@ -1,0 +1,576 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SHOOFLADA · model 3D v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*_[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "brand": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "body": {
+      "$ref": "#/definitions/body"
+    },
+    "front": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/part"
+      },
+      "maxItems": 1200
+    },
+    "back": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/part"
+      },
+      "maxItems": 1200
+    },
+    "type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1200
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "brand",
+    "model",
+    "body",
+    "front",
+    "back"
+  ],
+  "definitions": {
+    "color": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 384
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 384
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 80
+        },
+        "color": {
+          "$ref": "#/definitions/color"
+        },
+        "radius": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "bottomRight": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "sideSwitch": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "depth",
+        "color",
+        "radius"
+      ]
+    },
+    "rect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "rect"
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        },
+        "color": {
+          "$ref": "#/definitions/color"
+        },
+        "r": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "br": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "z": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y",
+        "w",
+        "h",
+        "color"
+      ]
+    },
+    "bevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "bevel"
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        },
+        "color": {
+          "$ref": "#/definitions/color"
+        },
+        "r": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "br": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "z": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y",
+        "w",
+        "h",
+        "color"
+      ]
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "text"
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "color": {
+          "$ref": "#/definitions/color"
+        },
+        "sx": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "sy": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y",
+        "label",
+        "color"
+      ]
+    },
+    "button": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "button"
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        },
+        "color": {
+          "$ref": "#/definitions/color"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "r": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "z": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y",
+        "w",
+        "h",
+        "color"
+      ]
+    },
+    "dot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "dot"
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "r": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "color": {
+          "$ref": "#/definitions/color"
+        },
+        "z": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y",
+        "r",
+        "color"
+      ]
+    },
+    "display": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "display"
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "mode": {
+          "enum": [
+            "lcd",
+            "led",
+            "vfd"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y",
+        "w",
+        "h",
+        "label"
+      ]
+    },
+    "solar": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "solar"
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y",
+        "w"
+      ]
+    },
+    "landscape": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "landscape"
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        },
+        "green": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y",
+        "w",
+        "h",
+        "green"
+      ]
+    },
+    "pad": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "pad"
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "r": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y",
+        "r"
+      ]
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "action"
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "color": {
+          "$ref": "#/definitions/color"
+        },
+        "r": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y",
+        "color"
+      ]
+    },
+    "part": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/rect"
+        },
+        {
+          "$ref": "#/definitions/bevel"
+        },
+        {
+          "$ref": "#/definitions/text"
+        },
+        {
+          "$ref": "#/definitions/button"
+        },
+        {
+          "$ref": "#/definitions/dot"
+        },
+        {
+          "$ref": "#/definitions/display"
+        },
+        {
+          "$ref": "#/definitions/solar"
+        },
+        {
+          "$ref": "#/definitions/landscape"
+        },
+        {
+          "$ref": "#/definitions/pad"
+        },
+        {
+          "$ref": "#/definitions/action"
+        }
+      ]
+    }
+  }
+}

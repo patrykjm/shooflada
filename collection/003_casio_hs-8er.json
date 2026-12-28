@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "003_casio_hs-8er",
+  "brand": "Casio",
+  "model": "HS-8ER",
+  "year": null,
+  "type": "Kalkulator",
+  "status": "working",
+  "power": "Panel słoneczny + 1 × LR54 (LR1130)",
+  "description": "Kalkulator z otwieraną na bok osłoną i ośmiocyfrowym wyświetlaczem. Niebieskie klawisze Euro i Natl przeliczają kwoty między euro a walutą krajową według ustawionego kursu.",
+  "model3d": "casio_hs-8er",
+  "tint": 2,
+  "notes": []
+}

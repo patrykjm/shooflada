@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "002_casio_fx-82",
+  "brand": "Casio",
+  "model": "fx-82",
+  "year": null,
+  "type": "Kalkulator",
+  "status": "working",
+  "power": "2 × AA (R6)",
+  "description": "Pierwszy fx-82 ma suwak zasilania nad wyświetlaczem i srebrny panel klawiatury. Trzy rzędy mniejszych klawiszy dają dostęp m.in. do trygonometrii, logarytmów i obliczeń statystycznych.",
+  "model3d": "casio_fx-82",
+  "tint": 3,
+  "notes": []
+}

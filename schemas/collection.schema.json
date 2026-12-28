@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SHOOFLADA · egzemplarz",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{3,}_[a-z0-9]+(?:-[a-z0-9]+)*_[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "brand": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "year": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1800,
+      "maximum": 2999
+    },
+    "type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "working",
+        "broken",
+        "untested"
+      ],
+      "default": "untested",
+      "description": "Stan konkretnego egzemplarza. Brak pola oznacza, że sprzęt jest niesprawdzony."
+    },
+    "power": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 180,
+      "description": "Zasilanie egzemplarza, np. 2 × AAA lub 1 × LR44 + panel słoneczny."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    },
+    "model3d": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*_[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "const": ""
+        }
+      ]
+    },
+    "tint": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z)?$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1500
+          },
+          "edited": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "date",
+          "text"
+        ]
+      },
+      "maxItems": 1200
+    }
+  },
+  "required": [
+    "id",
+    "brand",
+    "model",
+    "type",
+    "description",
+    "notes"
+  ]
+}

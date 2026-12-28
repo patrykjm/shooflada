@@ -1,0 +1,242 @@
+#shooflada .local-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 23px;
+  padding: 12px 15px;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  border-radius: 11px;
+  box-shadow: 2px 2px var(--ink);
+}
+#shooflada .local-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+#shooflada .local-marker::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: #58d4a0;
+  border: 1.5px solid var(--ink);
+  box-shadow: 1px 1px var(--ink);
+}
+#shooflada .local-status {
+  font-size: 13px;
+  color: var(--weak);
+}
+#shooflada .local-bar button {
+  margin-left: auto;
+  min-height: 35px;
+  font-size: 13px;
+}
+#shooflada .local-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 10;
+  transform: translateX(-50%);
+  background: var(--fg);
+  color: var(--paper);
+  font-weight: 650;
+  font-size: 14px;
+  padding: 12px 17px;
+  border-radius: 10px;
+  max-width: 90vw;
+  overflow-wrap: anywhere;
+  width: max-content;
+  box-shadow: 0 3px 14px #1914201a;
+}
+#shooflada .admin-actions {
+  display: flex;
+  gap: 14px;
+  margin: 17px 0 0;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#shooflada .admin-actions button {
+  font-size: 13px;
+}
+#shooflada .admin-actions .danger {
+  color: light-dark(#a82824, #ff9b8d);
+  min-height: 38px;
+  padding: 0 8px;
+}
+#shooflada .admin-actions .danger:hover {
+  text-decoration: underline;
+}
+#shooflada .manual {
+  margin: 18px auto 0;
+  display: flex;
+}
+#shooflada .sf-session,
+#shooflada .save-error {
+  overflow-wrap: anywhere;
+}
+#shooflada .save-error {
+  margin: 10px 0;
+  font-size: 14px;
+  color: light-dark(#a82824, #ffa598);
+}
+#shooflada .sf-detail.no-photo {
+  display: block;
+  width: min(670px, 100%);
+  margin: 24px auto;
+}
+#shooflada .sf-detail.no-photo .sf-form {
+  padding: 22px;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 3px var(--ink);
+  border-radius: 14px;
+  background: var(--sheet);
+}
+#shooflada .sf-form input,
+#shooflada .sf-form textarea {
+  width: 100%;
+}
+#shooflada .local-bar button:disabled,
+#shooflada .sf-primary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+@container shooflada (max-width:675px) {
+  #shooflada .local-bar {
+    gap: 7px;
+    margin-bottom: 19px;
+    padding: 10px;
+  }
+  #shooflada .local-status {
+    order: 3;
+    flex-basis: 100%;
+    font-size: 12px;
+  }
+  #shooflada .local-bar button {
+    padding: 0 9px;
+  }
+  #shooflada .sf-detail.no-photo .sf-form {
+    padding: 12px;
+  }
+}
+#shooflada #model-editor {
+  max-height: 92dvh;
+  width: min(670px, 94vw);
+  padding: 0 24px;
+  color: var(--fg);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 4px 5px var(--ink);
+}
+#shooflada #model-editor::backdrop {
+  background: #171625a8;
+}
+#shooflada #model-editor h2 {
+  margin: 20px 0 2px;
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+#shooflada #model-editor .sf-between button {
+  width: 34px;
+  height: 34px;
+  background: var(--soft);
+  border-radius: 6px;
+  margin-top: 12px;
+}
+#shooflada #model-editor p {
+  margin: 10px 0 16px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+#shooflada .editor-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+#shooflada .editor-fields .span {
+  grid-column: 1/-1;
+}
+#shooflada #editor-key {
+  font: 600 13px var(--mono);
+  color: var(--weak);
+  overflow-wrap: anywhere;
+}
+#shooflada .import-row {
+  display: flex;
+  align-items: center;
+  gap: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+#shooflada #import-name {
+  color: var(--weak);
+  overflow-wrap: anywhere;
+}
+#shooflada #model-editor label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+#shooflada #model-editor :is(input, select, textarea) {
+  background: var(--sheet);
+  border: 1.5px solid var(--rim);
+  border-radius: 8px;
+  min-height: 40px;
+  padding: 8px 11px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  width: 100%;
+  resize: vertical;
+}
+#shooflada #model-editor input[type='color'] {
+  height: 40px;
+  padding: 4px 7px;
+  cursor: pointer;
+}
+#shooflada #model-editor details {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--rim);
+  border-radius: 10px;
+}
+#shooflada #model-editor details summary {
+  font-weight: 750;
+  cursor: pointer;
+}
+#shooflada #model-editor details label {
+  margin: 12px 0 0;
+}
+#shooflada #model-editor details textarea {
+  font: 12px/1.5 var(--mono);
+}
+#shooflada .editor-footer {
+  position: sticky;
+  bottom: 0;
+  background: var(--paper);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0 22px;
+}
+@media (max-width: 510px) {
+  #shooflada #model-editor {
+    padding: 0 14px;
+  }
+  #shooflada .editor-fields {
+    gap: 12px 8px;
+  }
+  #shooflada .editor-footer button {
+    font-size: 13px;
+    padding: 0 8px;
+  }
+}

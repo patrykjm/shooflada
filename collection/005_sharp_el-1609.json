@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "005_sharp_el-1609",
+  "brand": "Sharp",
+  "model": "EL-1609",
+  "year": null,
+  "type": "Kalkulator",
+  "status": "working",
+  "power": "3 × AA (R6)",
+  "description": "Sharp z serii Elsimate łączy dziesięciocyfrowy wyświetlacz z drukarką na papier o szerokości 38 mm. Klawisz P/NP pozwala przełączać się między obliczeniami z wydrukiem i bez wydruku.",
+  "model3d": "sharp_el-1609",
+  "tint": 6,
+  "notes": [
+    {
+      "date": "2026-12-27",
+      "text": "Brak rolki papieru."
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "canon_ls-82z",
+      "brand": "Canon",
+      "model": "LS-82Z",
+      "type": "Kalkulator",
+      "description": "Niewielki model biurkowy z dużymi klawiszami i pochylonym ekranem. Zależnie od oświetlenia korzysta z ogniwa słonecznego lub baterii.",
+      "wide": false,
+      "bytes": 255552
+    },
+    {
+      "id": "casio_fx-350ms",
+      "brand": "Casio",
+      "model": "fx-350MS",
+      "type": "Kalkulator",
+      "description": "Kalkulator naukowy z dwuwierszowym wyświetlaczem i przyciskiem przeglądania historii. Oprócz standardowych obliczeń obsługuje regresję i zapis ułamków.",
+      "wide": false,
+      "bytes": 413608
+    },
+    {
+      "id": "casio_fx-7000g",
+      "brand": "Casio",
+      "model": "fx-7000G",
+      "type": "Kalkulator",
+      "description": "Jeden z pierwszych kalkulatorów graficznych na rynku. Rysuje wykresy funkcji na matrycy o wymiarach 96 × 64 piksele i pozwala zapisywać krótkie programy.",
+      "wide": false,
+      "bytes": 353128
+    },
+    {
+      "id": "casio_fx-82",
+      "brand": "Casio",
+      "model": "fx-82",
+      "type": "Kalkulator",
+      "description": "Pierwszy fx-82 ma suwak zasilania nad wyświetlaczem i srebrny panel klawiatury. Trzy rzędy mniejszych klawiszy dają dostęp m.in. do trygonometrii, logarytmów i obliczeń statystycznych.",
+      "wide": false,
+      "bytes": 380568
+    },
+    {
+      "id": "casio_fx-82ms",
+      "brand": "Casio",
+      "model": "fx-82MS",
+      "type": "Kalkulator",
+      "description": "Dwuwierszowy ekran pokazuje działanie i wynik jednocześnie. Okrągły przycisk REPLAY pozwala wrócić do wcześniejszych obliczeń i poprawić pojedynczą liczbę.",
+      "wide": false,
+      "bytes": 411928
+    },
+    {
+      "id": "casio_fx-85ms",
+      "brand": "Casio",
+      "model": "fx-85MS",
+      "type": "Kalkulator",
+      "description": "Dwuwierszowy kalkulator z zasilaniem słonecznym i bateryjnym. Strzałkami można przesuwać kursor po działaniu i wracać do wcześniejszych wpisów.",
+      "wide": false,
+      "bytes": 403668
+    },
+    {
+      "id": "casio_fx-991es-plus",
+      "brand": "Casio",
+      "model": "fx-991ES PLUS",
+      "type": "Kalkulator",
+      "description": "Zapisuje ułamki, pierwiastki i potęgi podobnie jak w podręczniku. Ma panel słoneczny oraz baterię, która podtrzymuje pracę przy słabym świetle.",
+      "wide": false,
+      "bytes": 405220
+    },
+    {
+      "id": "casio_fx-991ex",
+      "brand": "Casio",
+      "model": "fx-991EX",
+      "type": "Kalkulator",
+      "description": "Biały kalkulator z serii ClassWiz ma ciemny panel wokół wyświetlacza i ogniwo słoneczne. Na ekranie o dużej rozdzielczości można przeglądać tabele i zapisywać wzory z piętrowymi ułamkami.",
+      "wide": false,
+      "bytes": 396248
+    },
+    {
+      "id": "casio_hs-8er",
+      "brand": "Casio",
+      "model": "HS-8ER",
+      "type": "Kalkulator",
+      "description": "Kalkulator z otwieraną na bok osłoną i ośmiocyfrowym wyświetlaczem. Niebieskie klawisze Euro i Natl przeliczają kwoty między euro a walutą krajową według ustawionego kursu.",
+      "wide": true,
+      "bytes": 429708
+    },
+    {
+      "id": "casio_mini",
+      "brand": "Casio",
+      "model": "Mini",
+      "type": "Kalkulator",
+      "description": "Kompaktowy kalkulator w poziomej obudowie z sześciocyfrowym wyświetlaczem. Przy mnożeniu dłuższy wynik można odczytać w dwóch częściach za pomocą klawisza ze strzałką.",
+      "wide": true,
+      "bytes": 225156
+    },
+    {
+      "id": "casio_ms-8b",
+      "brand": "Casio",
+      "model": "MS-8B",
+      "type": "Kalkulator",
+      "description": "Model biurkowy z dużym ekranem LCD i szerokim klawiszem dodawania. Pod wyświetlaczem znajdują się przyciski do obliczeń podatkowych.",
+      "wide": false,
+      "bytes": 255408
+    },
+    {
+      "id": "casio_sl-300sv",
+      "brand": "Casio",
+      "model": "SL-300SV",
+      "type": "Kalkulator",
+      "description": "Płaski kalkulator z ośmiocyfrowym wyświetlaczem i panelem słonecznym. Klawisze pamięci ułatwiają sumowanie kilku osobnych rachunków.",
+      "wide": false,
+      "bytes": 247992
+    },
+    {
+      "id": "citizen_sdc-848",
+      "brand": "Citizen",
+      "model": "SDC-848",
+      "type": "Kalkulator",
+      "description": "Dziesięciocyfrowy wyświetlacz można odchylić, żeby wygodniej odczytać wynik na biurku. Osobny klawisz MARK UP ułatwia wyliczanie ceny sprzedaży, a podwójne zero przyspiesza wpisywanie kwot.",
+      "wide": false,
+      "bytes": 390792
+    },
+    {
+      "id": "hp_11c",
+      "brand": "HP",
+      "model": "11C",
+      "type": "Kalkulator",
+      "description": "Programowalny kalkulator z serii Voyager. Wąski wyświetlacz zajmuje górną część panelu, a do wprowadzania liczb służy duży klawisz ENTER.",
+      "wide": true,
+      "bytes": 278628
+    },
+    {
+      "id": "hp_12c",
+      "brand": "HP",
+      "model": "12C",
+      "type": "Kalkulator",
+      "description": "Poziomy kalkulator finansowy ze złotym panelem i charakterystycznym pionowym klawiszem ENTER. Działa w odwrotnej notacji polskiej i pozwala między innymi obliczać wysokość rat kredytu.",
+      "wide": true,
+      "bytes": 279048
+    },
+    {
+      "id": "hp_15c",
+      "brand": "HP",
+      "model": "15C",
+      "type": "Kalkulator",
+      "description": "Poziomy model naukowy z rodziny Voyager. Obsługuje liczby zespolone, obliczenia macierzowe i numeryczne całkowanie funkcji.",
+      "wide": true,
+      "bytes": 279048
+    },
+    {
+      "id": "hp_16c",
+      "brand": "HP",
+      "model": "16C",
+      "type": "Kalkulator",
+      "description": "Kalkulator zaprojektowany z myślą o programistach. Pozwala przełączać się między systemem dwójkowym, ósemkowym, dziesiętnym i szesnastkowym.",
+      "wide": true,
+      "bytes": 279048
+    },
+    {
+      "id": "nintendo_game-boy",
+      "brand": "Nintendo",
+      "model": "Game Boy",
+      "type": "Konsola",
+      "description": "Pierwszy Game Boy ma ekran wyświetlający cztery odcienie zieleni. Z tyłu mieści się kartridż z grą i komora na cztery baterie AA.",
+      "wide": false,
+      "bytes": 215092
+    },
+    {
+      "id": "nintendo_game-boy-advance",
+      "brand": "Nintendo",
+      "model": "Game Boy Advance",
+      "type": "Konsola",
+      "description": "W tej konsoli ekran znajduje się pomiędzy krzyżakiem a przyciskami A i B. Pod palcami wskazującymi pojawiły się dodatkowe przyciski L i R, a w gnieździe wciąż mieszczą się starsze kartridże Game Boya.",
+      "wide": true,
+      "bytes": 257668
+    },
+    {
+      "id": "nintendo_game-boy-color",
+      "brand": "Nintendo",
+      "model": "Game Boy Color",
+      "type": "Konsola",
+      "description": "Żółta obudowa otacza kolorowy ekran i dwa duże przyciski akcji. Konsola obsługuje także wiele starszych gier z pierwszego Game Boya.",
+      "wide": false,
+      "bytes": 227704
+    },
+    {
+      "id": "nokia_3310",
+      "brand": "Nokia",
+      "model": "3310",
+      "type": "Telefon",
+      "description": "Telefon ze zdejmowaną obudową i monochromatycznym ekranem. Pod wyświetlaczem znajduje się duży klawisz Navi, a w menu obok kalkulatora można znaleźć grę Snake II.",
+      "wide": false,
+      "bytes": 280040
+    },
+    {
+      "id": "privileg_solar-30",
+      "brand": "privileg",
+      "model": "Solar 30",
+      "type": "Kalkulator",
+      "description": "Biurkowy kalkulator z jasnoniebieską obudową i panelem słonecznym po prawej stronie ekranu. Po obu stronach jasnego bloku cyfr znajdują się czarne klawisze działań, pamięci i pierwiastka kwadratowego.",
+      "wide": true,
+      "bytes": 344308
+    },
+    {
+      "id": "sharp_el-1609",
+      "brand": "Sharp",
+      "model": "EL-1609",
+      "type": "Kalkulator",
+      "description": "Sharp z serii Elsimate łączy dziesięciocyfrowy wyświetlacz z drukarką na papier o szerokości 38 mm. Klawisz P/NP pozwala przełączać się między obliczeniami z wydrukiem i bez wydruku.",
+      "wide": false,
+      "bytes": 581472
+    },
+    {
+      "id": "sharp_el-233s",
+      "brand": "Sharp",
+      "model": "EL-233S",
+      "type": "Kalkulator",
+      "description": "Prosty kalkulator kieszonkowy z ośmiocyfrowym ekranem. Ma oddzielny klawisz zmiany znaku i przyciski do korzystania z pamięci.",
+      "wide": false,
+      "bytes": 257228
+    },
+    {
+      "id": "sharp_el-531",
+      "brand": "Sharp",
+      "model": "EL-531",
+      "type": "Kalkulator",
+      "description": "Kieszonkowy model z jednoliniowym wyświetlaczem LCD. Na zwartej klawiaturze mieszczą się funkcje trygonometryczne, logarytmy i statystyka.",
+      "wide": false,
+      "bytes": 384208
+    },
+    {
+      "id": "sharp_el-8",
+      "brand": "Sharp",
+      "model": "EL-8",
+      "type": "Kalkulator",
+      "description": "Jeden z pierwszych przenośnych kalkulatorów elektronicznych. W ośmiocyfrowym wyświetlaczu świecą niebieskozielone lampy fluorescencyjne, a zasilanie zapewnia wymienny pakiet akumulatorów.",
+      "wide": false,
+      "bytes": 234676
+    },
+    {
+      "id": "sharp_el-862",
+      "brand": "Sharp",
+      "model": "EL-862",
+      "type": "Kalkulator",
+      "description": "Kieszonkowy Sharp z serii Elsimate ma panel słoneczny nad ośmiocyfrowym wyświetlaczem. Cztery niebieskie klawisze w jednym rzędzie służą do obsługi pamięci.",
+      "wide": false,
+      "bytes": 182040
+    },
+    {
+      "id": "texas-instruments_ti-1606",
+      "brand": "Texas Instruments",
+      "model": "TI-1606",
+      "type": "Kalkulator",
+      "description": "Płaski kalkulator słoneczny z ośmiocyfrowym wyświetlaczem LCD. W górnym rzędzie znajdują się klawisze pamięci, a po prawej stronie wysoki klawisz dodawania zajmuje dwa rzędy.",
+      "wide": false,
+      "bytes": 219316
+    },
+    {
+      "id": "texas-instruments_ti-30",
+      "brand": "Texas Instruments",
+      "model": "TI-30",
+      "type": "Kalkulator",
+      "description": "Pierwsza wersja TI-30 wyświetla czerwone cyfry na ekranie LED. Pomarańczowy klawisz 2nd udostępnia drugi zestaw funkcji, między innymi odwrotne funkcje trygonometryczne.",
+      "wide": false,
+      "bytes": 252764
+    },
+    {
+      "id": "texas-instruments_ti-30-solar",
+      "brand": "Texas Instruments",
+      "model": "TI-30 Solar",
+      "type": "Kalkulator",
+      "description": "W tej wersji TI-30 panel słoneczny zajmuje niemal całą szerokość obudowy nad ekranem LCD. Klawisz INV przełącza m.in. funkcje trygonometryczne na odwrotne, a żółta kolumna po prawej grupuje podstawowe działania.",
+      "wide": false,
+      "bytes": 349104
+    },
+    {
+      "id": "texas-instruments_ti-30x-iis",
+      "brand": "Texas Instruments",
+      "model": "TI-30X IIS",
+      "type": "Kalkulator",
+      "description": "W górnej linii ekranu widać wprowadzone działanie, a w dolnej wynik. Model pozwala wykonywać obliczenia statystyczne dla jednej lub dwóch zmiennych.",
+      "wide": false,
+      "bytes": 378780
+    },
+    {
+      "id": "texas-instruments_ti-82",
+      "brand": "Texas Instruments",
+      "model": "TI-82",
+      "type": "Kalkulator",
+      "description": "Kalkulator do rysowania wykresów i pracy z tabelami wartości. Złącze w dolnej części obudowy służy do przesyłania danych pomiędzy urządzeniami.",
+      "wide": false,
+      "bytes": 345444
+    },
+    {
+      "id": "texas-instruments_ti-83-plus",
+      "brand": "Texas Instruments",
+      "model": "TI-83 Plus",
+      "type": "Kalkulator",
+      "description": "Graficzny model szkolny z dużym ekranem monochromatycznym. W pamięci Flash można przechowywać aplikacje oraz archiwizować własne programy.",
+      "wide": false,
+      "bytes": 350776
+    }
+  ]
+}

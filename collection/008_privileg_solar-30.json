@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "008_privileg_solar-30",
+  "brand": "privileg",
+  "model": "Solar 30",
+  "year": null,
+  "type": "Kalkulator",
+  "status": "working",
+  "power": "Panel słoneczny",
+  "description": "Biurkowy kalkulator z jasnoniebieską obudową i panelem słonecznym po prawej stronie ekranu. Po obu stronach jasnego bloku cyfr znajdują się czarne klawisze działań, pamięci i pierwiastka kwadratowego.",
+  "model3d": "privileg_solar-30",
+  "tint": 0,
+  "notes": []
+}

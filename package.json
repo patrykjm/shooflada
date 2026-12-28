@@ -1,0 +1,27 @@
+{
+  "name": "shooflada",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node generator/serve.js",
+    "build": "node biblioteka/generator/build.js && node generator/build.js",
+    "model": "node biblioteka/generator/generate-model.js",
+    "test": "node --test",
+    "offline": "node generator/offline.js && node biblioteka/generator/offline.js",
+    "admin": "node generator/serve.js --admin"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "6.0.0",
+    "@gltf-transform/core": "4.2.1",
+    "ajv": "8.18.0",
+    "esbuild": "0.25.12",
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
+}
