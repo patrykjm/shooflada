@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "026_mbo_sp92",
+  "brand": "MBO",
+  "model": "SP92",
+  "year": null,
+  "type": "Kalkulator",
+  "status": "untested",
+  "power": "Panel słoneczny",
+  "serialNumber": "044704",
+  "description": "Kieszonkowy kalkulator słoneczny z 24 przyciskami. Ogniwo i ekran tworzą dwa osobne okienka nad klawiaturą.",
+  "model3d": "mbo_sp92",
+  "tint": 1,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Zielona obudowa."
+    }
+  ]
+}

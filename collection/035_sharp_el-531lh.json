@@ -1,0 +1,15 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "035_sharp_el-531lh",
+  "brand": "Sharp",
+  "model": "EL-531LH",
+  "year": null,
+  "modelYear": 1995,
+  "type": "Kalkulator",
+  "status": "untested",
+  "power": "2 × AA",
+  "description": "Kalkulator naukowy Advanced D.A.L. pozwala wpisywać wyrażenia w kolejności zbliżonej do zapisu na papierze. Dwuwierszowy ekran pokazuje działanie i wynik.",
+  "model3d": "sharp_el-531lh",
+  "tint": 2,
+  "notes": []
+}

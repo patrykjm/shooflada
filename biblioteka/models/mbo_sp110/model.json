@@ -1,0 +1,382 @@
+{
+  "$schema": "../../schemas/model.schema.json",
+  "version": 1,
+  "id": "mbo_sp110",
+  "brand": "MBO",
+  "model": "SP110",
+  "type": "Kalkulator",
+  "description": "Kalkulator kieszonkowy z serii SP. Przyciski w złotym kolorze kontrastują z czerwoną obudową.",
+  "body": {
+    "width": 77,
+    "height": 118,
+    "depth": 7,
+    "radius": 4,
+    "color": "#ad2028"
+  },
+  "front": [
+    {
+      "type": "text",
+      "x": 7,
+      "y": 7,
+      "label": "MBO",
+      "color": "#f3f0e2"
+    },
+    {
+      "type": "text",
+      "x": 52,
+      "y": 7,
+      "label": "SP110",
+      "color": "#f3f0e2"
+    },
+    {
+      "type": "display",
+      "x": 10,
+      "y": 19,
+      "w": 57,
+      "h": 16,
+      "label": "0",
+      "mode": "lcd"
+    },
+    {
+      "type": "button",
+      "x": 7,
+      "y": 46,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "C",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 23,
+      "y": 46,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "P",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 39,
+      "y": 46,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "R",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 55,
+      "y": 46,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "M",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 7,
+      "y": 57,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "MC",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 23,
+      "y": 57,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "MR",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 39,
+      "y": 57,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "M-",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 55,
+      "y": 57,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "M+",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 7,
+      "y": 68,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "7",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 23,
+      "y": 68,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "8",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 39,
+      "y": 68,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "9",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 55,
+      "y": 68,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "/",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 7,
+      "y": 79,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "4",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 23,
+      "y": 79,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "5",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 39,
+      "y": 79,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "6",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 55,
+      "y": 79,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "X",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 7,
+      "y": 90,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "1",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 23,
+      "y": 90,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "2",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 39,
+      "y": 90,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "3",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 55,
+      "y": 90,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "-",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 7,
+      "y": 101,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "0",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 23,
+      "y": 101,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": ".",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 39,
+      "y": 101,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "=",
+      "r": 1
+    },
+    {
+      "type": "button",
+      "x": 55,
+      "y": 101,
+      "w": 13,
+      "h": 9,
+      "color": "#ecb94b",
+      "label": "+",
+      "r": 1
+    }
+  ],
+  "back": [
+    {
+      "type": "dot",
+      "x": 7,
+      "y": 8,
+      "r": 2,
+      "color": "#5c6471",
+      "z": 1
+    },
+    {
+      "type": "dot",
+      "x": 7,
+      "y": 109,
+      "r": 2,
+      "color": "#5c6471",
+      "z": 1
+    },
+    {
+      "type": "dot",
+      "x": 69,
+      "y": 8,
+      "r": 2,
+      "color": "#5c6471",
+      "z": 1
+    },
+    {
+      "type": "dot",
+      "x": 69,
+      "y": 109,
+      "r": 2,
+      "color": "#5c6471",
+      "z": 1
+    },
+    {
+      "type": "rect",
+      "x": 12,
+      "y": 16,
+      "w": 53,
+      "h": 18,
+      "color": "#5c6471",
+      "r": 2,
+      "z": 0
+    },
+    {
+      "type": "text",
+      "x": 16,
+      "y": 22,
+      "label": "MBO",
+      "color": "#f3f0e2"
+    },
+    {
+      "type": "rect",
+      "x": 10,
+      "y": 79,
+      "w": 57,
+      "h": 31,
+      "color": "#20212e",
+      "r": 2,
+      "z": 0
+    },
+    {
+      "type": "rect",
+      "x": 11,
+      "y": 80,
+      "w": 55,
+      "h": 29,
+      "color": "#ad2028",
+      "r": 1,
+      "z": 1
+    },
+    {
+      "type": "rect",
+      "x": 29,
+      "y": 99,
+      "w": 18,
+      "h": 1,
+      "color": "#5c6471",
+      "r": 0,
+      "z": 2
+    },
+    {
+      "type": "rect",
+      "x": 29,
+      "y": 102,
+      "w": 18,
+      "h": 1,
+      "color": "#5c6471",
+      "r": 0,
+      "z": 2
+    },
+    {
+      "type": "rect",
+      "x": 29,
+      "y": 105,
+      "w": 18,
+      "h": 1,
+      "color": "#5c6471",
+      "r": 0,
+      "z": 2
+    }
+  ]
+}

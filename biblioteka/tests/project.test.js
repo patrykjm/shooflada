@@ -78,3 +78,30 @@ test('Wszystkie modele są powtarzalne, samodzielne i zgodne z glTF 2.0', async 
     }
   }
 })
+
+test('Zawias podnosi obie strony, pochylenie ekranu pozostawia płaski spód', async () => {
+  const recipe = {
+    version: 1, id: 'demo_test', brand: 'Demo', model: 'Test',
+    body: { width: 40, height: 80, depth: 8, color: '#334455', radius: 0 },
+    front: [], back: [],
+  }
+  const io = new NodeIO()
+  for (const shape of [{ hinge: { y: 40, angle: 30 } }, { tiltPanel: { height: 40, rise: 20 } }]) {
+    const item = { ...recipe, body: { ...recipe.body, ...shape } }
+    checkRecipe(item)
+    const doc = await io.readBinary(await makeGLB(item))
+    for (const mesh of doc.getRoot().listMeshes()) {
+      if (mesh.getName() === 'Edges') continue
+      const position = mesh.listPrimitives()[0].getAttribute('POSITION')
+      const lift = position.getMax([])[2] - position.getMin([])[2]
+      const flat = shape.tiltPanel && mesh.getName() === 'Back'
+      assert.ok(Math.abs(lift - (flat ? 0 : 0.020)) < 1e-6)
+    }
+  }
+  for (const invalid of [
+    { hinge: { y: 80, angle: 20 } },
+    { hinge: { y: 30, angle: 20 }, tiltPanel: { height: 20, rise: 10 } },
+    { outline: [[1, 0], [1, 4]] },
+    { outline: [[0, 0], [10, 4, 20]] },
+  ]) assert.throws(() => checkRecipe({ ...recipe, body: { ...recipe.body, ...invalid } }))
+})

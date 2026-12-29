@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "029_casio_sl-100b",
+  "brand": "Casio",
+  "model": "SL-100B",
+  "year": null,
+  "modelYear": 1985,
+  "type": "Kalkulator",
+  "status": "untested",
+  "power": "Panel słoneczny",
+  "description": "Składany kalkulator zasilany światłem. Po zamknięciu obie części obudowy osłaniają klawiaturę i ekran.",
+  "model3d": "casio_sl-100b",
+  "tint": 4,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Zabrudzona obudowa, naklejki."
+    }
+  ]
+}

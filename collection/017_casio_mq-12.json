@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "017_casio_mq-12",
+  "brand": "Casio",
+  "model": "MQ-12",
+  "year": null,
+  "modelYear": 1980,
+  "type": "Kalkulator",
+  "status": "untested",
+  "power": "2 × G10 (LR1130)",
+  "description": "Płaski kalkulator z funkcją zegara. W poziomej obudowie mieści się ośmiocyfrowy ekran i klawiatura z oddzielnym blokiem działań.",
+  "model3d": "casio_mq-12",
+  "tint": 0,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Wersja z oznaczeniem BASF."
+    }
+  ]
+}

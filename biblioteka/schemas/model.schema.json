@@ -99,6 +99,35 @@
           "minimum": 0,
           "maximum": 100
         },
+        "outline": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 64,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {"type":"integer","minimum":0,"maximum":383}
+          }
+        },
+        "hinge": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["y", "angle"],
+          "properties": {
+            "y": {"type":"integer","minimum":1,"maximum":383},
+            "angle": {"type":"integer","minimum":1,"maximum":60}
+          }
+        },
+        "tiltPanel": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["height", "rise"],
+          "properties": {
+            "height": {"type":"integer","minimum":2,"maximum":384},
+            "rise": {"type":"integer","minimum":1,"maximum":48}
+          }
+        },
         "sideSwitch": {
           "type": "boolean"
         }

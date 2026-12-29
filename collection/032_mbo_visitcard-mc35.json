@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "032_mbo_visitcard-mc35",
+  "brand": "MBO",
+  "model": "Visitcard MC35",
+  "year": null,
+  "type": "Kalkulator",
+  "status": "untested",
+  "power": null,
+  "description": "Kalkulator w formacie wizytówki z poziomym ekranem. Klawiatura ma dwie grupy przycisków i funkcję pierwiastka.",
+  "model3d": "mbo_visitcard-mc35",
+  "tint": 7,
+  "notes": []
+}

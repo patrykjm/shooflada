@@ -10,5 +10,6 @@
   "description": "W tej wersji TI-30 panel słoneczny zajmuje niemal całą szerokość obudowy nad ekranem LCD. Klawisz INV przełącza m.in. funkcje trygonometryczne na odwrotne, a żółta kolumna po prawej grupuje podstawowe działania.",
   "model3d": "texas-instruments_ti-30-solar",
   "tint": 5,
-  "notes": []
+  "notes": [],
+  "modelYear": 1988
 }

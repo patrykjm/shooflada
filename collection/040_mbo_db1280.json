@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "040_mbo_db1280",
+  "brand": "MBO",
+  "model": "DB1280",
+  "year": null,
+  "type": "Databank",
+  "status": "untested",
+  "power": "Bateria (typ i liczba do sprawdzenia)",
+  "description": "Elektroniczny organizer z klawiaturą alfanumeryczną. Służy do zapisywania kontaktów i porządkowania terminów.",
+  "model3d": "mbo_db1280",
+  "tint": 7,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Z oryginalnym pudełkiem."
+    }
+  ]
+}

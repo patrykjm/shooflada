@@ -2,7 +2,7 @@
 
 ## Start
 
-Ta wersja zawiera dziewięć egzemplarzy 001–009 i 33 modele. Nie trzeba importować ich ponownie. Pracuj w jednym folderze z plikiem `start.mjs`. Jeśli masz własne zmiany w pobranej wcześniej wersji, zachowaj jej kopię. Lokalnych zmian nie widać w Codexie, dopóki nie udostępnisz aktualnych plików.
+Ta wersja zawiera 41 egzemplarzy 001–041 i 64 modele. Nie trzeba importować ich ponownie. Pracuj w jednym folderze z plikiem `start.mjs`. Jeśli masz własne zmiany w pobranej wcześniej wersji, zachowaj jej kopię. Lokalnych zmian nie widać w Codexie, dopóki nie udostępnisz aktualnych plików.
 
 1. Zainstaluj Node.js LTS w wersji co najmniej 20. Do pracy z GitHubem z własnego komputera zainstaluj także Git.
 2. Otwórz terminal w katalogu projektu. W systemie Windows możesz w pasku adresu Eksploratora wpisać `cmd` i nacisnąć Enter.
@@ -10,11 +10,15 @@ Ta wersja zawiera dziewięć egzemplarzy 001–009 i 33 modele. Nie trzeba impor
 4. Wejdź na [stronę kolekcji](http://127.0.0.1:4173/). W pasku **Panel lokalny** znajdziesz **Zarządzaj modelami** i **Własne kolumny**.
 5. Użyj Ctrl+C, aby zakończyć pracę serwera.
 
+## Aktualizacja wcześniejszej wersji z 41 egzemplarzami
+
+Wpis 011 ma teraz prawidłowe oznaczenie **Casio SF-4300BX**. Przy podmianie zachowaj katalog `.git`. Jeśli kopiujesz nowe pliki na stare, po wykonaniu kopii zapasowej przenieś poza repozytorium dawny plik `collection/011_casio_sf-4030bx.json` i katalog `biblioteka/models/casio_sf-4030bx/`. Zostaw nowy plik `collection/011_casio_sf-4300bx.json` i katalog `biblioteka/models/casio_sf-4300bx/`. Sprawdź własne notatki oraz ustawienia przed publikacją. W paczce są już gotowe pliki GLB. Do ponownego generowania użyj dołączonej wersji generatora, która obsługuje zawiasy i profilowane obudowy.
+
 ## Nawigacja
 
 - **Kolekcja** pozwala przełączać siatkę i listę. Szukaj po marce, modelu, ID, zasilaniu, numerze seryjnym lub wartości własnego pola.
 - **Losowy egzemplarz** losuje spośród wszystkich egzemplarzy, niezależnie od filtrów. Gdy jest ich więcej niż jeden, **Losuj ponownie** wybierze inny.
-- **Muzeum** pokazuje urządzenia według roku produkcji i grupuje je w dekady. Przy tym samym roku decyduje numer wpisu. Na końcu jest sekcja **Rok nieustalony**.
+- **Muzeum** pokazuje urządzenia według roku produkcji i grupuje je w dekady. Gdy nie znasz roku produkcji, w panelu możesz podać orientacyjny rok modelu. Jest oznaczony znakiem ≈ i uwzględniany w filtrze dekad. Zobacz [źródła dat i zasilania](docs/ZRODLA.md). Przy tym samym roku decyduje numer wpisu. Na końcu jest sekcja **Rok nieustalony**.
 - **O projekcie** zawiera krótki opis. Tekst możesz zmienić w sekcji `data-screen="about"` pliku `index.html`.
 
 ## Własne kolumny i numer seryjny

@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "011_casio_sf-4300bx",
+  "brand": "Casio",
+  "model": "SF-4300BX",
+  "year": null,
+  "type": "Databank",
+  "status": "working",
+  "power": "Bateria (typ i liczba do sprawdzenia)",
+  "description": "Elektroniczny notes z rodziny Digital Diary. Pamięć 32 KB służy do przechowywania kontaktów i terminów.",
+  "model3d": "casio_sf-4300bx",
+  "tint": 2,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Kompletny egzemplarz w pudełku. Pamięć 32 KB."
+    }
+  ]
+}

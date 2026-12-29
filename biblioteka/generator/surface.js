@@ -43,6 +43,19 @@ const glyphs = {
   ':': '02020',
   '>': '42124',
   '<': '12421',
+  '(': '24442',
+  ')': '21112',
+  '×': '05250',
+  '÷': '20702',
+  '±': '27207',
+  '√': '11152',
+  'Π': '07555',
+  '€': '37473',
+  '↑': '27222',
+  '↓': '22272',
+  '²': '35300',
+  ',': '00024',
+  '?': '71202',
 }
 const ink = 0x171625,
   white = 0xf7f5eb,
@@ -230,6 +243,19 @@ export function surfaces(recipe) {
   }
   bevel(0, 0, W, H, C, R, 0, br)
   const mask = fh.slice()
+  // Interpolate side cutouts before painting either face.
+  const outline = recipe.body.outline
+  if (outline) {
+    let k = 0
+    for (let y = 0; y < H; y++) {
+      while (k + 1 < outline.length && outline[k + 1][0] <= y) k++
+      const [y0, left, right = left] = outline[k]
+      const [y1, endLeft, endRight = endLeft] = outline[k + 1] || [H, left, right]
+      const t = Math.max(0, y - y0) / (y1 - y0)
+      mask.fill(-100, y * W, y * W + Math.round(left + (endLeft - left) * t))
+      mask.fill(-100, (y + 1) * W - Math.round(right + (endRight - right) * t), (y + 1) * W)
+    }
+  }
   paintLayers(recipe.front)
   colors = bc
   heights = bh

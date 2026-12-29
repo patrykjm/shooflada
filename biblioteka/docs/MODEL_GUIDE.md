@@ -61,3 +61,15 @@ W katalogu głównym repozytorium po `npm ci` możesz szybko przebudować pojedy
 Generator scala sąsiednie powierzchnie o jednakowym kolorze. Model ma trzy siatki `Front`, `Back` i `Edges`, indeksowane trójkąty, normalne oraz kolory wierzchołków `COLOR_0`. Podstawowa jednostka glTF to metr. Oś +Y wskazuje górę, +Z przód. Plik nie wymaga dodatkowych tekstur ani rozszerzeń. Kontur i cień pod urządzeniem dodaje strona.
 
 Przebudowa nadpisuje `model.glb` na podstawie `model.json`. Przy modyfikacjach w Blenderze zachowaj osobny plik roboczy. Odtworzenie receptury z dowolnej siatki GLB nie jest częścią generatora.
+
+### Pochylony panel
+
+Opcjonalne pole `body.tiltPanel` podnosi górną część frontu wraz z ekranem i detalami. W modelu privileg Solar 30 wartość `{"height":48,"rise":19}` oznacza nachylenie na 48 wierszach siatki. Górna krawędź jest wyższa o 19 jednostek, a ostatni wiersz leży na poziomie klawiatury.
+
+### Obudowa z zawiasem
+
+W rozkładanych urządzeniach narysuj obie części w pozycji otwartej. Współrzędne liczy się na płasko. Wartość `"hinge": {"y": 103, "angle": 25}` w `body` ustawia zgięcie na linii Y = 103 i podnosi górną część o 25° względem płaszczyzny klawiatury. Kąt może wynosić od 1 do 60°. Przód i tył zginają się razem. Wybierz jedno z pól `hinge` i `tiltPanel` zależnie od konstrukcji.
+
+### Obrys
+
+Opcjonalne pole `body.outline` określa wcięcia brzegów. Każdy punkt ma postać `[wiersz, margines]` albo `[wiersz, lewy, prawy]` dla obudowy asymetrycznej. Przykładowo `[[0, 0], [40, 4], [70, 4, 0]]` zwęża korpus o 4 jednostki z obu stron do wiersza 40 i przywraca prawy brzeg w wierszu 70. Numery wierszy muszą rosnąć, a każdy margines musi być mniejszy niż połowa szerokości. Między punktami generator płynnie zmienia szerokość. Przed pierwszym i za ostatnim punktem stosuje najbliższą wartość. Obrys przycina obie strony wraz z ich detalami.

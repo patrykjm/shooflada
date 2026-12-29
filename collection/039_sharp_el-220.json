@@ -1,0 +1,15 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "039_sharp_el-220",
+  "brand": "Sharp",
+  "model": "EL-220",
+  "year": null,
+  "modelYear": 1981,
+  "type": "Kalkulator",
+  "status": "untested",
+  "power": "2 × AA",
+  "description": "Wąski kalkulator Elsimate z wyświetlaczem ciekłokrystalicznym. Sześć rzędów klawiszy zajmuje dolną część jasnej obudowy.",
+  "model3d": "sharp_el-220",
+  "tint": 6,
+  "notes": []
+}

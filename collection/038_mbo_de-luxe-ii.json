@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "038_mbo_de-luxe-ii",
+  "brand": "MBO",
+  "model": "de Luxe II",
+  "year": null,
+  "modelYear": 1975,
+  "type": "Kalkulator",
+  "status": "untested",
+  "power": "2 × AA",
+  "serialNumber": "30601490",
+  "description": "Kalkulator z niebieskozielonym wyświetlaczem fluorescencyjnym VFD. W dwóch kolorach klawiszy wydzielono blok cyfr i funkcje.",
+  "model3d": "mbo_de-luxe-ii",
+  "tint": 5,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "W oryginalnym pokrowcu."
+    }
+  ]
+}

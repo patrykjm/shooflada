@@ -1547,6 +1547,10 @@ body {
   --result: #8de3be;
   --selected: light-dark(#e2f9ed, #254e40);
 }
+#shooflada [data-status='intermittent'] {
+  --result: #ffbf52;
+  --selected: light-dark(#fff0cc, #61452a);
+}
 #shooflada [data-status='broken'] {
   --result: #ff9883;
   --selected: light-dark(#ffe8e1, #663636);

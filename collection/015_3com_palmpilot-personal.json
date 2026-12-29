@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "015_3com_palmpilot-personal",
+  "brand": "3Com",
+  "model": "PalmPilot Personal",
+  "year": null,
+  "modelYear": 1997,
+  "type": "Pocket PC",
+  "status": "untested",
+  "power": "2 × AAA",
+  "description": "Palmtop z monochromatycznym wyświetlaczem i systemem Palm OS. Pod ekranem znajduje się obszar do wprowadzania znaków Graffiti.",
+  "model3d": "3com_palmpilot-personal",
+  "tint": 6,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Niemiecka wersja językowa. W futerale, z rysikiem."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "030_texas-instruments_e-2000",
+  "brand": "Texas Instruments",
+  "model": "E-2000",
+  "year": null,
+  "modelYear": 1998,
+  "type": "Kalkulator",
+  "status": "untested",
+  "power": null,
+  "description": "Kalkulator do przeliczania kwot między euro a walutami krajowymi. Na obudowie i w instrukcji nazwę zapisywano także jako €-2000.",
+  "model3d": "texas-instruments_e-2000",
+  "tint": 5,
+  "notes": []
+}
