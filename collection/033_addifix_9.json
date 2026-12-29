@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "033_addifix_9",
+  "brand": "Addifix",
+  "model": "9",
+  "year": null,
+  "type": "Kalkulator",
+  "status": "untested",
+  "power": "Mechaniczne, bez baterii",
+  "serialNumber": "992183",
+  "description": "Mechaniczny sumator suwakowy Addifix-9. Przesuwając rysikiem listwy w pionowych szczelinach, można dodawać i odejmować liczby.",
+  "model3d": "addifix_9",
+  "tint": 0,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Brak oryginalnego rysika. Zachowany oryginalny pokrowiec."
+    }
+  ]
+}

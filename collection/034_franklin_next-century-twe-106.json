@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "034_franklin_next-century-twe-106",
+  "brand": "Franklin",
+  "model": "Next Century TWE-106",
+  "year": null,
+  "type": "Translator",
+  "status": "untested",
+  "power": "Bateria (typ i liczba do sprawdzenia)",
+  "description": "Kieszonkowy tłumacz z serii Next Century. Łączy słowniki pięciu języków europejskich z funkcjami podróżnymi.",
+  "model3d": "franklin_next-century-twe-106",
+  "tint": 1,
+  "notes": []
+}

@@ -1,6 +1,7 @@
 // The state belongs to a physical item. Leaving it out means it has not been tested.
 export const statusLabels = Object.freeze({
   working: 'Działa',
+  intermittent: 'Przerywa',
   broken: 'Nie działa',
   untested: 'Niesprawdzony',
 })

@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "025_texas-instruments_ti-30-galaxy",
+  "brand": "Texas Instruments",
+  "model": "TI-30 Galaxy",
+  "year": null,
+  "modelYear": 1987,
+  "type": "Kalkulator",
+  "status": "intermittent",
+  "power": "2 × LR44",
+  "serialNumber": "RCI 3787",
+  "description": "Poziomy kalkulator naukowy z serii Galaxy. Funkcje naukowe zajmują lewą stronę, a cyfry i działania prawą.",
+  "model3d": "texas-instruments_ti-30-galaxy",
+  "tint": 0,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Czarna wersja pozioma. Podczas używania chwilami przerywa."
+    }
+  ]
+}

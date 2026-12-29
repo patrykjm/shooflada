@@ -1,0 +1,16 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "016_sharp_el-240s",
+  "brand": "Sharp",
+  "model": "EL-240S",
+  "year": null,
+  "modelYear": 1995,
+  "type": "Kalkulator",
+  "status": "untested",
+  "power": "Panel słoneczny",
+  "serialNumber": "G0203",
+  "description": "Kieszonkowy kalkulator Elsimate z ośmiocyfrowym wyświetlaczem LCD. Nad ekranem znajduje się szeroki panel słoneczny.",
+  "model3d": "sharp_el-240s",
+  "tint": 7,
+  "notes": []
+}

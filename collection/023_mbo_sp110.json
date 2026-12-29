@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "023_mbo_sp110",
+  "brand": "MBO",
+  "model": "SP110",
+  "year": null,
+  "type": "Kalkulator",
+  "status": "untested",
+  "power": null,
+  "serialNumber": "1359281",
+  "description": "Kalkulator kieszonkowy z serii SP. Przyciski w złotym kolorze kontrastują z czerwoną obudową.",
+  "model3d": "mbo_sp110",
+  "tint": 6,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Czerwona obudowa i złote przyciski."
+    }
+  ]
+}

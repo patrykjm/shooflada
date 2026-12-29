@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "012_canon_f-73",
+  "brand": "Canon",
+  "model": "F-73",
+  "year": null,
+  "modelYear": 1981,
+  "type": "Kalkulator",
+  "status": "working",
+  "power": "2 × LR44",
+  "description": "Kalkulator naukowy z funkcjami statystycznymi. Na klawiaturze z 42 przyciskami można wywołać 73 funkcje.",
+  "model3d": "canon_f-73",
+  "tint": 3,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "W oryginalnym futerale."
+    }
+  ]
+}

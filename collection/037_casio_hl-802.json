@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "037_casio_hl-802",
+  "brand": "Casio",
+  "model": "HL-802",
+  "year": null,
+  "modelYear": 1980,
+  "type": "Kalkulator",
+  "status": "working",
+  "power": "2 × AA",
+  "description": "Kalkulator kieszonkowy z 23 przyciskami. Wyniki podstawowych działań pojawiają się na ośmiocyfrowym ekranie LCD.",
+  "model3d": "casio_hl-802",
+  "tint": 4,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Srebrno-czarny, z pokrowcem."
+    }
+  ]
+}

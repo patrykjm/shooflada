@@ -10,5 +10,6 @@
   "description": "Pierwszy fx-82 ma suwak zasilania nad wyświetlaczem i srebrny panel klawiatury. Trzy rzędy mniejszych klawiszy dają dostęp m.in. do trygonometrii, logarytmów i obliczeń statystycznych.",
   "model3d": "casio_fx-82",
   "tint": 3,
-  "notes": []
+  "notes": [],
+  "modelYear": 1982
 }

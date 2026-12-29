@@ -1,0 +1,15 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "041_casio_sf-4100",
+  "brand": "Casio",
+  "model": "SF-4100",
+  "year": null,
+  "modelYear": 1988,
+  "type": "Databank",
+  "status": "untested",
+  "power": "2 × CR2025 + 1 × CR2025 (podtrzymanie pamięci)",
+  "description": "Notes Digital Diary z sześciowierszowym ekranem LCD. Klawisze zajmują obie połowy rozkładanej obudowy.",
+  "model3d": "casio_sf-4100",
+  "tint": 0,
+  "notes": []
+}

@@ -22,7 +22,8 @@ async function main() {
     id: d.id,
     make: d.brand,
     model: d.model,
-    year: d.year ?? null,
+    year: d.year ?? d.modelYear ?? null,
+    modelYear: d.modelYear ?? null,
     kind: deviceType(d.type),
     ...conditionOf(d),
     serialNumber: d.serialNumber || '',
@@ -46,6 +47,7 @@ async function main() {
         )
       )
         throw Error('Niepełny wpis')
+      if (item.modelYear != null && !Number.isInteger(item.modelYear)) throw Error('Błędny rok modelu')
       if (item.year != null && !Number.isInteger(item.year)) throw Error('Błędny rok')
       if (item.tint != null && (!Number.isInteger(item.tint) || item.tint < 0 || item.tint > 7))
         throw Error('Nieznany kolor')
@@ -202,6 +204,7 @@ async function main() {
       localStorage.setItem(store, JSON.stringify({ list: state.list }))
     } catch {}
   }
+  const dateLabel = d => d.source.year ?? (d.modelYear ? '≈' + d.modelYear : '—')
   const decade = (d) => (d.year ? Math.floor(d.year / 10) * 10 + '' : '?')
   const textEra = (e) =>
     e === '?'
@@ -314,7 +317,7 @@ async function main() {
           ? '<video muted playsinline preload="metadata" src="' + d.url + '"></video>'
           : '<img alt="" src="' + d.url + '">'
   function statusMark(status, full = false) {
-    const symbols = { working: '✓', broken: '×', untested: '?' }
+    const symbols = { working: '✓', broken: '×', intermittent: '!', untested: '?' }
     const label = statusLabels[status]
     return `<span class="sf-condition" data-status="${status}" title="${label}"><span aria-hidden="true">${symbols[status]}</span>${full ? label : ''}</span>`
   }
@@ -353,7 +356,7 @@ async function main() {
       ico(glyph(d), 15) +
       safe(d.kind) +
       '</span><time>' +
-      (d.year || '—') +
+      dateLabel(d) +
       '</time></span></span></button>' +
       '</article>'
     )
@@ -499,7 +502,7 @@ async function main() {
           .map(
             (d) => `<li>
           <button class="sf-exhibit" data-act="open" data-id="${d.id}">
-            ${d.year ? '<time>' + d.year + '</time>' : ''}
+            ${d.year ? '<time>' + dateLabel(d) + '</time>' : ''}
             <span class="sf-mini" style="${surface(d)}">${sprite(d)}</span>
             <span class="sf-exhibit-copy"><strong>${title(d)}</strong>${chip(d)}</span>
             <span class="sf-exhibit-type">${ico(glyph(d), 16)}${safe(d.kind)}</span>
@@ -889,7 +892,8 @@ async function main() {
       '</p><dl>' +
       row('Marka', d.make) +
       row('Model', d.model) +
-      row('Rok produkcji', d.year || 'Nieustalony') +
+      row('Rok produkcji', d.source.year || 'Nieustalony') +
+      (d.modelYear ? row('Rok modelu (orientacyjny)', '≈' + d.modelYear) : '') +
       row('Typ', d.kind) +
       '<div><dt>Stan</dt><dd>' +
       statusMark(d.status, true) +
@@ -1036,6 +1040,8 @@ async function main() {
       '<label><span>Rok produkcji <span class="sf-opt">(opcjonalnie)</span></span><input name="year" type="number" placeholder="Nieustalony" min="1800" max="' +
       new Date().getFullYear() +
       '"></label><label>Typ<select name="kind" required></select></label>' +
+      `<label class="sf-span"><span>Rok modelu <span class="sf-opt">(orientacyjny, opcjonalnie)</span></span>
+       <input name="modelYear" type="number" min="1800" max="${new Date().getFullYear()}" value="${safe(draft.modelYear)}"></label>` +
       conditionFields(draft) +
       `<label class="sf-span"><span>Numer seryjny <span class="sf-opt">(opcjonalnie)</span></span>
         <input name="serialNumber" type="text" maxlength="100" value="${safe(draft.serialNumber)}" placeholder="Np. A00123456">
@@ -1057,7 +1063,7 @@ async function main() {
       form.querySelector('[data-act=back]').dataset.act = 'cancel-item'
     }
     typeOptions(form.elements.namedItem('kind'), 'Wybierz typ', draft.kind)
-    form.elements.namedItem('year').value = draft.year ?? ''
+    form.elements.namedItem('year').value = draft.source?.year ?? ''
     const preview = document.createElement('output')
     preview.className = 'sf-span sf-generated'
     form.querySelector('label').nextElementSibling.after(preview)
@@ -1089,6 +1095,13 @@ async function main() {
       for (const k of Object.keys(fields)) fields[k] = fields[k].trim()
       const field = ['make', 'model', 'kind', 'description'].find((k) => !fields[k])
       const year = form.elements.namedItem('year')
+      const modelYear = form.elements.namedItem('modelYear')
+      if (!modelYear.validity.valid || (fields.modelYear && !/^\d{4}$/.test(fields.modelYear))) {
+        error.hidden = false
+        error.textContent = 'Sprawdź rok modelu.'
+        modelYear.focus()
+        return
+      }
       if (field || !year.validity.valid || (fields.year && !/^\d{4}$/.test(fields.year))) {
         error.hidden = false
         error.textContent = field
@@ -1120,6 +1133,7 @@ async function main() {
         id,
         brand: fields.make,
         model: fields.model,
+        ...(fields.modelYear ? { modelYear: Number(fields.modelYear) } : {}),
         year: fields.year ? Number(fields.year) : null,
         type: fields.kind,
         status: fields.status,

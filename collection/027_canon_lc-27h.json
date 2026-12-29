@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "027_canon_lc-27h",
+  "brand": "Canon",
+  "model": "LC-27H",
+  "year": null,
+  "type": "Kalkulator",
+  "status": "untested",
+  "power": "1 × bateria guzikowa 1,5 V",
+  "description": "Niewielki kalkulator z funkcją procentów i pamięcią. Ma cztery kolumny zaokrąglonych przycisków.",
+  "model3d": "canon_lc-27h",
+  "tint": 2,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "W oryginalnym pokrowcu."
+    }
+  ]
+}

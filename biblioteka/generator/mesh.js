@@ -4,7 +4,8 @@ import { Document, NodeIO } from '@gltf-transform/core'
 import { tone, surfaces } from './surface.js'
 
 function planesFor(recipe) {
-  const { width: w, height: h, depth: d, sideSwitch } = recipe.body
+  const { width: w, height: h, depth: d, sideSwitch, hinge, tiltPanel } = recipe.body
+  const fold = hinge?.y ?? tiltPanel?.height ?? 0
   const base = parseInt(recipe.body.color.slice(1), 16)
   const { front, rear, frontHeight: fh, rearHeight: bh } = surfaces(recipe)
   const max = (arr) => arr.reduce((a, b) => Math.max(a, b), 0)
@@ -16,12 +17,14 @@ function planesFor(recipe) {
       u = (axis + 1) % 3,
       v = (axis + 2) % 3
     const n = xyz[axis],
-      key = axis + '/' + sign + '/' + n
+      // Never merge a face across the fold, including the thin side walls.
+      lid = y < fold,
+      key = axis + '/' + sign + '/' + n + (lid ? '/lid' : '')
     let plane = planes.get(key)
     if (!plane) {
       const W = size[u],
         H = size[v]
-      plane = { axis, sign, n, W, H, pixels: new Uint32Array(W * H) }
+      plane = { axis, sign, n, lid, W, H, pixels: new Uint32Array(W * H) }
       planes.set(key, plane)
     }
     plane.pixels[xyz[v] * plane.W + xyz[u]] = c + 1
@@ -63,7 +66,7 @@ function planesFor(recipe) {
         for (let j = outside ? 0 : bh[n]; j < bh[i]; j++) wall(-j - 1, tone(rear[i], 0.64))
       }
     }
-  return { planes, center: [w / 2, h / 2, d / 2 + offset] }
+  return { planes, center: [w / 2, h / 2, d / 2 + offset], fold }
 }
 
 function* quads({ pixels, W, H }) {
@@ -97,7 +100,17 @@ export async function makeGLB(recipe) {
   const root = doc.createNode(recipe.brand + ' ' + recipe.model)
   scene.addChild(root)
   const material = doc.createMaterial('Pixel colours').setMetallicFactor(0).setRoughnessFactor(1)
-  const { planes, center } = planesFor(recipe)
+  const { planes, center, fold } = planesFor(recipe)
+  const { hinge, tiltPanel, depth } = recipe.body
+  const angle = hinge ? (hinge.angle * Math.PI) / 180 : Math.atan((tiltPanel?.rise || 0) / (fold || 1))
+  const sin = Math.sin(angle)
+  const cos = Math.cos(angle)
+  // The lid and base share the whole hinge cross section. Keep Z thickness
+  // along that seam so front, back and sides meet at identical coordinates.
+  const stretchY = hinge ? cos - 1 : 0
+  const lift = tiltPanel ? tiltPanel.rise / fold : sin
+  const shiftY = fold * stretchY / 2
+  const shiftZ = fold * lift / 2
   const groups = new Map()
   for (const plane of planes.values()) {
     const { axis, sign, n } = plane
@@ -106,6 +119,10 @@ export async function makeGLB(recipe) {
     const { p, norm, col, indices } = groups.get(group)
     const normal = [0, 0, 0]
     normal[axis] = axis === 1 ? -sign : sign
+    if (plane.lid && axis === 2 && (hinge || sign > 0)) {
+      normal[1] = -sign * sin
+      normal[2] = sign * cos
+    }
     for (const [x, y, w, h, c] of quads(plane)) {
       const i = p.length / 3,
         vertex = [0, 0, 0]
@@ -119,10 +136,14 @@ export async function makeGLB(recipe) {
         vertex[(axis + 1) % 3] = u
         vertex[(axis + 2) % 3] = v
         // 1 grid unit = 1 mm. Convert to metres and turn Y upwards.
+        // A desk calculator has a wedge under the display and a flat back.
+        // A folding device bends both surfaces at the same hinge instead.
+        const movable = hinge || vertex[2] >= center[2] + depth / 2
+        const distance = plane.lid && movable ? fold - vertex[1] : 0
         p.push(
           (vertex[0] - center[0]) / 1000,
-          (center[1] - vertex[1]) / 1000,
-          (vertex[2] - center[2]) / 1000,
+          (center[1] - vertex[1] + distance * stretchY - shiftY) / 1000,
+          (vertex[2] - center[2] + distance * lift - shiftZ) / 1000,
         )
         norm.push(...normal)
         col.push(linear[c >> 16], linear[(c >> 8) & 255], linear[c & 255], 65535)

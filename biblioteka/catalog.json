@@ -2,6 +2,51 @@
   "version": 1,
   "models": [
     {
+      "id": "3com_palmpilot-personal",
+      "brand": "3Com",
+      "model": "PalmPilot Personal",
+      "type": "Pocket PC",
+      "description": "Palmtop z monochromatycznym wyświetlaczem i systemem Palm OS. Pod ekranem znajduje się obszar do wprowadzania znaków Graffiti.",
+      "wide": false,
+      "bytes": 341528
+    },
+    {
+      "id": "addifix_9",
+      "brand": "Addifix",
+      "model": "9",
+      "type": "Kalkulator",
+      "description": "Mechaniczny sumator suwakowy Addifix-9. Przesuwając rysikiem listwy w pionowych szczelinach, można dodawać i odejmować liczby.",
+      "wide": false,
+      "bytes": 549960
+    },
+    {
+      "id": "canon_card-lc-52",
+      "brand": "Canon",
+      "model": "Card LC-52",
+      "type": "Kalkulator",
+      "description": "Cienki kalkulator z serii Card. Wyróżnia go okrągły detal pod ekranem i płaska klawiatura.",
+      "wide": false,
+      "bytes": 172672
+    },
+    {
+      "id": "canon_f-73",
+      "brand": "Canon",
+      "model": "F-73",
+      "type": "Kalkulator",
+      "description": "Kalkulator naukowy z funkcjami statystycznymi. Na klawiaturze z 42 przyciskami można wywołać 73 funkcje.",
+      "wide": false,
+      "bytes": 535968
+    },
+    {
+      "id": "canon_lc-27h",
+      "brand": "Canon",
+      "model": "LC-27H",
+      "type": "Kalkulator",
+      "description": "Niewielki kalkulator z funkcją procentów i pamięcią. Ma cztery kolumny zaokrąglonych przycisków.",
+      "wide": false,
+      "bytes": 514972
+    },
+    {
       "id": "canon_ls-82z",
       "brand": "Canon",
       "model": "LS-82Z",
@@ -74,6 +119,15 @@
       "bytes": 396248
     },
     {
+      "id": "casio_hl-802",
+      "brand": "Casio",
+      "model": "HL-802",
+      "type": "Kalkulator",
+      "description": "Kalkulator kieszonkowy z 23 przyciskami. Wyniki podstawowych działań pojawiają się na ośmiocyfrowym ekranie LCD.",
+      "wide": false,
+      "bytes": 286896
+    },
+    {
       "id": "casio_hs-8er",
       "brand": "Casio",
       "model": "HS-8ER",
@@ -92,6 +146,15 @@
       "bytes": 225156
     },
     {
+      "id": "casio_mq-12",
+      "brand": "Casio",
+      "model": "MQ-12",
+      "type": "Kalkulator",
+      "description": "Płaski kalkulator z funkcją zegara. W poziomej obudowie mieści się ośmiocyfrowy ekran i klawiatura z oddzielnym blokiem działań.",
+      "wide": true,
+      "bytes": 246160
+    },
+    {
       "id": "casio_ms-8b",
       "brand": "Casio",
       "model": "MS-8B",
@@ -99,6 +162,33 @@
       "description": "Model biurkowy z dużym ekranem LCD i szerokim klawiszem dodawania. Pod wyświetlaczem znajdują się przyciski do obliczeń podatkowych.",
       "wide": false,
       "bytes": 255408
+    },
+    {
+      "id": "casio_sf-4100",
+      "brand": "Casio",
+      "model": "SF-4100",
+      "type": "Databank",
+      "description": "Notes Digital Diary z sześciowierszowym ekranem LCD. Klawisze zajmują obie połowy rozkładanej obudowy.",
+      "wide": false,
+      "bytes": 1088552
+    },
+    {
+      "id": "casio_sf-4300bx",
+      "brand": "Casio",
+      "model": "SF-4300BX",
+      "type": "Databank",
+      "description": "Elektroniczny notes z rodziny Digital Diary. Pamięć 32 KB służy do przechowywania kontaktów i terminów.",
+      "wide": false,
+      "bytes": 947712
+    },
+    {
+      "id": "casio_sl-100b",
+      "brand": "Casio",
+      "model": "SL-100B",
+      "type": "Kalkulator",
+      "description": "Składany kalkulator zasilany światłem. Po zamknięciu obie części obudowy osłaniają klawiaturę i ekran.",
+      "wide": false,
+      "bytes": 564240
     },
     {
       "id": "casio_sl-300sv",
@@ -110,6 +200,15 @@
       "bytes": 247992
     },
     {
+      "id": "casio_sl-760-srb",
+      "brand": "Casio",
+      "model": "SL-760 SRB",
+      "type": "Kalkulator",
+      "description": "Kalkulator wielkości karty z serii SL-760. Ekran i panel słoneczny są umieszczone obok siebie.",
+      "wide": true,
+      "bytes": 114560
+    },
+    {
       "id": "citizen_sdc-848",
       "brand": "Citizen",
       "model": "SDC-848",
@@ -117,6 +216,33 @@
       "description": "Dziesięciocyfrowy wyświetlacz można odchylić, żeby wygodniej odczytać wynik na biurku. Osobny klawisz MARK UP ułatwia wyliczanie ceny sprzedaży, a podwójne zero przyspiesza wpisywanie kwot.",
       "wide": false,
       "bytes": 390792
+    },
+    {
+      "id": "data-master_1102-time",
+      "brand": "Data Master",
+      "model": "1102 TIME",
+      "type": "Databank",
+      "description": "Pionowy organizer elektroniczny z alfabetycznym układem klawiszy. Pod literami znajduje się osobny blok cyfr.",
+      "wide": false,
+      "bytes": 723168
+    },
+    {
+      "id": "franklin_next-century-bookman-tra-400",
+      "brand": "Franklin",
+      "model": "Next Century BOOKMAN TRA-400",
+      "type": "Translator",
+      "description": "Kieszonkowy tłumacz z rodziny BOOKMAN. Wymienna karta pozwala korzystać z zapisanych na niej słowników.",
+      "wide": true,
+      "bytes": 400780
+    },
+    {
+      "id": "franklin_next-century-twe-106",
+      "brand": "Franklin",
+      "model": "Next Century TWE-106",
+      "type": "Translator",
+      "description": "Kieszonkowy tłumacz z serii Next Century. Łączy słowniki pięciu języków europejskich z funkcjami podróżnymi.",
+      "wide": false,
+      "bytes": 835316
     },
     {
       "id": "hp_11c",
@@ -155,6 +281,87 @@
       "bytes": 279048
     },
     {
+      "id": "mbo_beta-lc100",
+      "brand": "MBO",
+      "model": "Beta LC100",
+      "type": "Kalkulator",
+      "description": "Kalkulator naukowy z żółtawym wyświetlaczem LCD. Przełącznik pozwala wybierać jednostkę miary kąta.",
+      "wide": false,
+      "bytes": 290824
+    },
+    {
+      "id": "mbo_db1280",
+      "brand": "MBO",
+      "model": "DB1280",
+      "type": "Databank",
+      "description": "Elektroniczny organizer z klawiaturą alfanumeryczną. Służy do zapisywania kontaktów i porządkowania terminów.",
+      "wide": true,
+      "bytes": 407708
+    },
+    {
+      "id": "mbo_de-luxe-ii",
+      "brand": "MBO",
+      "model": "de Luxe II",
+      "type": "Kalkulator",
+      "description": "Kalkulator z niebieskozielonym wyświetlaczem fluorescencyjnym VFD. W dwóch kolorach klawiszy wydzielono blok cyfr i funkcje.",
+      "wide": false,
+      "bytes": 381688
+    },
+    {
+      "id": "mbo_lc2020",
+      "brand": "MBO",
+      "model": "LC2020",
+      "type": "Kalkulator",
+      "description": "Kalkulator z sześcioma rzędami szarych klawiszy. Oprócz podstawowych działań obsługuje pierwiastki i stałą π.",
+      "wide": false,
+      "bytes": 233844
+    },
+    {
+      "id": "mbo_sp110",
+      "brand": "MBO",
+      "model": "SP110",
+      "type": "Kalkulator",
+      "description": "Kalkulator kieszonkowy z serii SP. Przyciski w złotym kolorze kontrastują z czerwoną obudową.",
+      "wide": false,
+      "bytes": 165372
+    },
+    {
+      "id": "mbo_sp38",
+      "brand": "MBO",
+      "model": "SP38",
+      "type": "Kalkulator",
+      "description": "Kalkulator kieszonkowy z ogniwem słonecznym. Wśród 25 klawiszy są przyciski procentów i pierwiastka.",
+      "wide": false,
+      "bytes": 190988
+    },
+    {
+      "id": "mbo_sp92",
+      "brand": "MBO",
+      "model": "SP92",
+      "type": "Kalkulator",
+      "description": "Kieszonkowy kalkulator słoneczny z 24 przyciskami. Ogniwo i ekran tworzą dwa osobne okienka nad klawiaturą.",
+      "wide": false,
+      "bytes": 246160
+    },
+    {
+      "id": "mbo_turbo-data-200",
+      "brand": "MBO",
+      "model": "Turbo Data 200",
+      "type": "Databank",
+      "description": "Składany notes elektroniczny do prowadzenia terminarza i książki adresowej. Klawiatura literowa ułatwia wpisywanie nazwisk i krótkich notatek.",
+      "wide": true,
+      "bytes": 403672
+    },
+    {
+      "id": "mbo_visitcard-mc35",
+      "brand": "MBO",
+      "model": "Visitcard MC35",
+      "type": "Kalkulator",
+      "description": "Kalkulator w formacie wizytówki z poziomym ekranem. Klawiatura ma dwie grupy przycisków i funkcję pierwiastka.",
+      "wide": true,
+      "bytes": 195360
+    },
+    {
       "id": "nintendo_game-boy",
       "brand": "Nintendo",
       "model": "Game Boy",
@@ -191,13 +398,31 @@
       "bytes": 280040
     },
     {
+      "id": "palmone_zire-72s",
+      "brand": "PalmOne",
+      "model": "Zire 72s",
+      "type": "Pocket PC",
+      "description": "Srebrny palmtop z systemem Palm OS i kolorowym ekranem dotykowym. Ma aparat 1,2 Mpx i obsługuje karty SD.",
+      "wide": false,
+      "bytes": 439652
+    },
+    {
+      "id": "privileg_solar-29",
+      "brand": "privileg",
+      "model": "Solar 29",
+      "type": "Kalkulator",
+      "description": "Solarny kalkulator kieszonkowy z klawiaturą w czterech kolumnach. Model pojawia się w katalogu Quelle z sezonu 1986–1987.",
+      "wide": false,
+      "bytes": 191564
+    },
+    {
       "id": "privileg_solar-30",
       "brand": "privileg",
       "model": "Solar 30",
       "type": "Kalkulator",
-      "description": "Biurkowy kalkulator z jasnoniebieską obudową i panelem słonecznym po prawej stronie ekranu. Po obu stronach jasnego bloku cyfr znajdują się czarne klawisze działań, pamięci i pierwiastka kwadratowego.",
+      "description": "Biurkowy kalkulator w biało-czerwonej obudowie. Pochylony panel mieści wyświetlacz po lewej i ogniwo słoneczne po prawej stronie.",
       "wide": true,
-      "bytes": 344308
+      "bytes": 358864
     },
     {
       "id": "sharp_el-1609",
@@ -209,6 +434,15 @@
       "bytes": 581472
     },
     {
+      "id": "sharp_el-220",
+      "brand": "Sharp",
+      "model": "EL-220",
+      "type": "Kalkulator",
+      "description": "Wąski kalkulator Elsimate z wyświetlaczem ciekłokrystalicznym. Sześć rzędów klawiszy zajmuje dolną część jasnej obudowy.",
+      "wide": false,
+      "bytes": 266320
+    },
+    {
       "id": "sharp_el-233s",
       "brand": "Sharp",
       "model": "EL-233S",
@@ -218,6 +452,15 @@
       "bytes": 257228
     },
     {
+      "id": "sharp_el-240s",
+      "brand": "Sharp",
+      "model": "EL-240S",
+      "type": "Kalkulator",
+      "description": "Kieszonkowy kalkulator Elsimate z ośmiocyfrowym wyświetlaczem LCD. Nad ekranem znajduje się szeroki panel słoneczny.",
+      "wide": false,
+      "bytes": 269824
+    },
+    {
       "id": "sharp_el-531",
       "brand": "Sharp",
       "model": "EL-531",
@@ -225,6 +468,15 @@
       "description": "Kieszonkowy model z jednoliniowym wyświetlaczem LCD. Na zwartej klawiaturze mieszczą się funkcje trygonometryczne, logarytmy i statystyka.",
       "wide": false,
       "bytes": 384208
+    },
+    {
+      "id": "sharp_el-531lh",
+      "brand": "Sharp",
+      "model": "EL-531LH",
+      "type": "Kalkulator",
+      "description": "Kalkulator naukowy Advanced D.A.L. pozwala wpisywać wyrażenia w kolejności zbliżonej do zapisu na papierze. Dwuwierszowy ekran pokazuje działanie i wynik.",
+      "wide": false,
+      "bytes": 583992
     },
     {
       "id": "sharp_el-8",
@@ -245,6 +497,15 @@
       "bytes": 182040
     },
     {
+      "id": "texas-instruments_e-2000",
+      "brand": "Texas Instruments",
+      "model": "E-2000",
+      "type": "Kalkulator",
+      "description": "Kalkulator do przeliczania kwot między euro a walutami krajowymi. Na obudowie i w instrukcji nazwę zapisywano także jako €-2000.",
+      "wide": false,
+      "bytes": 709176
+    },
+    {
       "id": "texas-instruments_ti-1606",
       "brand": "Texas Instruments",
       "model": "TI-1606",
@@ -263,6 +524,15 @@
       "bytes": 252764
     },
     {
+      "id": "texas-instruments_ti-30-galaxy",
+      "brand": "Texas Instruments",
+      "model": "TI-30 Galaxy",
+      "type": "Kalkulator",
+      "description": "Poziomy kalkulator naukowy z serii Galaxy. Funkcje naukowe zajmują lewą stronę, a cyfry i działania prawą.",
+      "wide": true,
+      "bytes": 392500
+    },
+    {
       "id": "texas-instruments_ti-30-solar",
       "brand": "Texas Instruments",
       "model": "TI-30 Solar",
@@ -279,6 +549,15 @@
       "description": "W górnej linii ekranu widać wprowadzone działanie, a w dolnej wynik. Model pozwala wykonywać obliczenia statystyczne dla jednej lub dwóch zmiennych.",
       "wide": false,
       "bytes": 378780
+    },
+    {
+      "id": "texas-instruments_ti-501",
+      "brand": "Texas Instruments",
+      "model": "TI-501",
+      "type": "Kalkulator",
+      "description": "Kalkulator z dużym jasnym panelem czołowym i ośmiocyfrowym wyświetlaczem. Niebieskie klawisze tworzą pięć kolumn.",
+      "wide": false,
+      "bytes": 298688
     },
     {
       "id": "texas-instruments_ti-82",

@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "014_data-master_1102-time",
+  "brand": "Data Master",
+  "model": "1102 TIME",
+  "year": null,
+  "type": "Databank",
+  "status": "untested",
+  "power": "Bateria (typ i liczba do sprawdzenia)",
+  "description": "Pionowy organizer elektroniczny z alfabetycznym układem klawiszy. Pod literami znajduje się osobny blok cyfr.",
+  "model3d": "data-master_1102-time",
+  "tint": 5,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Oznaczenie TIME. Możliwy dodatek do magazynu „TIME”, pochodzenie niepotwierdzone."
+    }
+  ]
+}

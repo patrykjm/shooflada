@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "010_palmone_zire-72s",
+  "brand": "PalmOne",
+  "model": "Zire 72s",
+  "year": null,
+  "modelYear": 2004,
+  "type": "Pocket PC",
+  "status": "working",
+  "power": "Wbudowany akumulator litowo-jonowy",
+  "description": "Srebrny palmtop z systemem Palm OS i kolorowym ekranem dotykowym. Ma aparat 1,2 Mpx i obsługuje karty SD.",
+  "model3d": "palmone_zire-72s",
+  "tint": 1,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Kompletny, z rysikiem. System po angielsku. Złącze Mini-USB."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "013_franklin_next-century-bookman-tra-400",
+  "brand": "Franklin",
+  "model": "Next Century BOOKMAN TRA-400",
+  "year": null,
+  "type": "Translator",
+  "status": "untested",
+  "power": "Bateria (typ i liczba do sprawdzenia)",
+  "description": "Kieszonkowy tłumacz z rodziny BOOKMAN. Wymienna karta pozwala korzystać z zapisanych na niej słowników.",
+  "model3d": "franklin_next-century-bookman-tra-400",
+  "tint": 4,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Z kartridżem European Translator C4."
+    }
+  ]
+}

@@ -18,6 +18,16 @@ export function checkRecipe(recipe) {
   if (recipe.id !== idPart(recipe.brand) + '_' + idPart(recipe.model))
     throw Error('Nieprawidłowe ID modelu ' + recipe.id)
   const { width, height, radius, bottomRight = radius } = recipe.body
+  if (recipe.body.hinge?.y >= height) throw Error('Zawias poza obudową')
+  if (recipe.body.hinge && recipe.body.tiltPanel)
+    throw Error('Wybierz zawias albo pochylenie panelu')
+  let last = -1
+  for (const [y, left, right = left] of recipe.body.outline || []) {
+    if (y <= last || y >= height || 2 * Math.max(left, right) >= width)
+      throw Error('Nieprawidłowy obrys obudowy ' + recipe.id)
+    last = y
+  }
+  if (recipe.body.tiltPanel?.height > height) throw Error('Panel poza obudową')
   if (Math.max(radius, bottomRight) > Math.min(width, height) / 2)
     throw Error('Za duży promień ' + recipe.id)
   for (const side of ['front', 'back']) {

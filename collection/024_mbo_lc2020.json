@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "024_mbo_lc2020",
+  "brand": "MBO",
+  "model": "LC2020",
+  "year": null,
+  "type": "Kalkulator",
+  "status": "untested",
+  "power": "Bateria (typ i liczba do sprawdzenia)",
+  "description": "Kalkulator z sześcioma rzędami szarych klawiszy. Oprócz podstawowych działań obsługuje pierwiastki i stałą π.",
+  "model3d": "mbo_lc2020",
+  "tint": 7,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Brakuje jednej śrubki."
+    }
+  ]
+}

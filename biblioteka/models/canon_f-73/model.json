@@ -1,0 +1,880 @@
+{
+  "$schema": "../../schemas/model.schema.json",
+  "version": 1,
+  "id": "canon_f-73",
+  "brand": "Canon",
+  "model": "F-73",
+  "type": "Kalkulator",
+  "description": "Kalkulator naukowy z funkcjami statystycznymi. Na klawiaturze z 42 przyciskami można wywołać 73 funkcje.",
+  "body": {
+    "width": 116,
+    "height": 228,
+    "depth": 13,
+    "color": "#e1dac6",
+    "radius": 5
+  },
+  "front": [
+    {
+      "type": "rect",
+      "x": 9,
+      "y": 12,
+      "w": 14,
+      "h": 8,
+      "color": "#181922",
+      "r": 1
+    },
+    {
+      "type": "bevel",
+      "x": 11,
+      "y": 11,
+      "w": 7,
+      "h": 10,
+      "color": "#565c67",
+      "r": 1,
+      "z": 3
+    },
+    {
+      "type": "rect",
+      "x": 13,
+      "y": 12,
+      "w": 1,
+      "h": 6,
+      "color": "#272932",
+      "r": 0
+    },
+    {
+      "type": "text",
+      "x": 26,
+      "y": 13,
+      "label": "ON",
+      "color": "#181922"
+    },
+    {
+      "type": "text",
+      "x": 87,
+      "y": 7,
+      "label": "MODE",
+      "color": "#181922"
+    },
+    {
+      "type": "button",
+      "x": 91,
+      "y": 14,
+      "w": 14,
+      "h": 10,
+      "color": "#d1d1cb",
+      "label": "",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "rect",
+      "x": 5,
+      "y": 30,
+      "w": 106,
+      "h": 43,
+      "color": "#15141c",
+      "r": 2
+    },
+    {
+      "type": "rect",
+      "x": 14,
+      "y": 37,
+      "w": 88,
+      "h": 24,
+      "color": "#181922",
+      "r": 3
+    },
+    {
+      "type": "rect",
+      "x": 16,
+      "y": 39,
+      "w": 84,
+      "h": 20,
+      "color": "#727975",
+      "r": 2
+    },
+    {
+      "type": "rect",
+      "x": 17,
+      "y": 41,
+      "w": 82,
+      "h": 17,
+      "color": "#b7b29d",
+      "r": 2
+    },
+    {
+      "type": "rect",
+      "x": 95,
+      "y": 54,
+      "w": 2,
+      "h": 2,
+      "color": "#35493e",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 87,
+      "y": 43,
+      "w": 5,
+      "h": 2,
+      "color": "#35493e",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 91,
+      "y": 44,
+      "w": 2,
+      "h": 5,
+      "color": "#35493e",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 91,
+      "y": 50,
+      "w": 2,
+      "h": 4,
+      "color": "#35493e",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 87,
+      "y": 53,
+      "w": 5,
+      "h": 2,
+      "color": "#35493e",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 86,
+      "y": 50,
+      "w": 2,
+      "h": 4,
+      "color": "#35493e",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 86,
+      "y": 44,
+      "w": 2,
+      "h": 5,
+      "color": "#35493e",
+      "r": 0
+    },
+    {
+      "type": "text",
+      "x": 28,
+      "y": 64,
+      "label": "MODE 1 2 3 4 5 6",
+      "color": "#f5f3e8"
+    },
+    {
+      "type": "text",
+      "x": 7,
+      "y": 78,
+      "label": "CANON",
+      "color": "#272932",
+      "sx": 2
+    },
+    {
+      "type": "text",
+      "x": 79,
+      "y": 79,
+      "label": "F-73",
+      "color": "#272932",
+      "sx": 2
+    },
+    {
+      "type": "button",
+      "x": 9,
+      "y": 96,
+      "w": 13,
+      "h": 8,
+      "color": "#83ac3b",
+      "label": "INV",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 26,
+      "y": 96,
+      "w": 13,
+      "h": 8,
+      "color": "#be4222",
+      "label": "HYP",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 43,
+      "y": 96,
+      "w": 13,
+      "h": 8,
+      "color": "#ceb993",
+      "label": "FSE",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 94,
+      "y": 96,
+      "w": 13,
+      "h": 8,
+      "color": "#ceb993",
+      "label": "OFF",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 9,
+      "y": 110,
+      "w": 13,
+      "h": 8,
+      "color": "#ceb993",
+      "label": "SIN",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 26,
+      "y": 110,
+      "w": 13,
+      "h": 8,
+      "color": "#ceb993",
+      "label": "COS",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 43,
+      "y": 110,
+      "w": 13,
+      "h": 8,
+      "color": "#ceb993",
+      "label": "TAN",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 60,
+      "y": 110,
+      "w": 13,
+      "h": 8,
+      "color": "#ceb993",
+      "label": "D",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 77,
+      "y": 110,
+      "w": 13,
+      "h": 8,
+      "color": "#ceb993",
+      "label": "R-P",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 94,
+      "y": 110,
+      "w": 13,
+      "h": 8,
+      "color": "#ceb993",
+      "label": "X²",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 9,
+      "y": 124,
+      "w": 13,
+      "h": 8,
+      "color": "#ceb993",
+      "label": "LN",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 26,
+      "y": 124,
+      "w": 13,
+      "h": 8,
+      "color": "#ceb993",
+      "label": "LOG",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 43,
+      "y": 124,
+      "w": 13,
+      "h": 8,
+      "color": "#ceb993",
+      "label": "X",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 60,
+      "y": 124,
+      "w": 13,
+      "h": 8,
+      "color": "#ceb993",
+      "label": "√",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 77,
+      "y": 124,
+      "w": 13,
+      "h": 8,
+      "color": "#ceb993",
+      "label": "SM",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 94,
+      "y": 124,
+      "w": 13,
+      "h": 8,
+      "color": "#ceb993",
+      "label": ">",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 10,
+      "y": 140,
+      "w": 16,
+      "h": 9,
+      "color": "#f4b333",
+      "label": "C",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 30,
+      "y": 140,
+      "w": 16,
+      "h": 9,
+      "color": "#f4b333",
+      "label": "CL",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 50,
+      "y": 140,
+      "w": 16,
+      "h": 9,
+      "color": "#b5a590",
+      "label": "M+",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 70,
+      "y": 140,
+      "w": 16,
+      "h": 9,
+      "color": "#b5a590",
+      "label": "RCL",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 90,
+      "y": 140,
+      "w": 16,
+      "h": 9,
+      "color": "#b5a590",
+      "label": "STO",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 10,
+      "y": 155,
+      "w": 16,
+      "h": 9,
+      "color": "#f7eedc",
+      "label": "7",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 30,
+      "y": 155,
+      "w": 16,
+      "h": 9,
+      "color": "#f7eedc",
+      "label": "8",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 50,
+      "y": 155,
+      "w": 16,
+      "h": 9,
+      "color": "#f7eedc",
+      "label": "9",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 70,
+      "y": 155,
+      "w": 16,
+      "h": 9,
+      "color": "#b5a590",
+      "label": "(",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 90,
+      "y": 155,
+      "w": 16,
+      "h": 9,
+      "color": "#b5a590",
+      "label": ")",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 10,
+      "y": 170,
+      "w": 16,
+      "h": 9,
+      "color": "#f7eedc",
+      "label": "4",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 30,
+      "y": 170,
+      "w": 16,
+      "h": 9,
+      "color": "#f7eedc",
+      "label": "5",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 50,
+      "y": 170,
+      "w": 16,
+      "h": 9,
+      "color": "#f7eedc",
+      "label": "6",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 70,
+      "y": 170,
+      "w": 16,
+      "h": 9,
+      "color": "#b5a590",
+      "label": "×",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 90,
+      "y": 170,
+      "w": 16,
+      "h": 9,
+      "color": "#b5a590",
+      "label": "÷",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 10,
+      "y": 185,
+      "w": 16,
+      "h": 9,
+      "color": "#f7eedc",
+      "label": "1",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 30,
+      "y": 185,
+      "w": 16,
+      "h": 9,
+      "color": "#f7eedc",
+      "label": "2",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 50,
+      "y": 185,
+      "w": 16,
+      "h": 9,
+      "color": "#f7eedc",
+      "label": "3",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 70,
+      "y": 185,
+      "w": 16,
+      "h": 9,
+      "color": "#b5a590",
+      "label": "+",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 90,
+      "y": 185,
+      "w": 16,
+      "h": 9,
+      "color": "#b5a590",
+      "label": "-",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 10,
+      "y": 200,
+      "w": 16,
+      "h": 9,
+      "color": "#f7eedc",
+      "label": "0",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 30,
+      "y": 200,
+      "w": 16,
+      "h": 9,
+      "color": "#f7eedc",
+      "label": ".",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 50,
+      "y": 200,
+      "w": 16,
+      "h": 9,
+      "color": "#f7eedc",
+      "label": "±",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 70,
+      "y": 200,
+      "w": 16,
+      "h": 9,
+      "color": "#b5a590",
+      "label": "EXP",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "button",
+      "x": 90,
+      "y": 200,
+      "w": 16,
+      "h": 9,
+      "color": "#b5a590",
+      "label": "=",
+      "r": 2,
+      "z": 3
+    },
+    {
+      "type": "text",
+      "x": 9,
+      "y": 90,
+      "label": "INV   HYP   FIX",
+      "color": "#61513a"
+    },
+    {
+      "type": "text",
+      "x": 9,
+      "y": 105,
+      "label": "SIN  COS  TAN DX  R-P  X²",
+      "color": "#61513a"
+    },
+    {
+      "type": "text",
+      "x": 9,
+      "y": 119,
+      "label": "LOG  LN  YX   1/X  X-M",
+      "color": "#61513a"
+    },
+    {
+      "type": "text",
+      "x": 9,
+      "y": 134,
+      "label": "CA   PI   RM   SUM   DATA",
+      "color": "#61513a"
+    },
+    {
+      "type": "text",
+      "x": 9,
+      "y": 150,
+      "label": "A     B    C     D     E",
+      "color": "#61513a"
+    },
+    {
+      "type": "text",
+      "x": 9,
+      "y": 165,
+      "label": "XY   SY    X     Y    N",
+      "color": "#61513a"
+    },
+    {
+      "type": "text",
+      "x": 9,
+      "y": 180,
+      "label": "X²    Y²   N     M    PI",
+      "color": "#61513a"
+    },
+    {
+      "type": "text",
+      "x": 9,
+      "y": 195,
+      "label": "DRG  DEG  RAD   GRAD",
+      "color": "#61513a"
+    }
+  ],
+  "back": [
+    {
+      "type": "rect",
+      "x": 1,
+      "y": 1,
+      "w": 114,
+      "h": 226,
+      "color": "#4e423a",
+      "r": 5,
+      "z": 1
+    },
+    {
+      "type": "dot",
+      "x": 7,
+      "y": 7,
+      "r": 3,
+      "color": "#181922"
+    },
+    {
+      "type": "dot",
+      "x": 7,
+      "y": 7,
+      "r": 2,
+      "color": "#565c67"
+    },
+    {
+      "type": "rect",
+      "x": 6,
+      "y": 7,
+      "w": 3,
+      "h": 1,
+      "color": "#181922",
+      "r": 0
+    },
+    {
+      "type": "dot",
+      "x": 108,
+      "y": 7,
+      "r": 3,
+      "color": "#181922"
+    },
+    {
+      "type": "dot",
+      "x": 108,
+      "y": 7,
+      "r": 2,
+      "color": "#565c67"
+    },
+    {
+      "type": "rect",
+      "x": 107,
+      "y": 7,
+      "w": 3,
+      "h": 1,
+      "color": "#181922",
+      "r": 0
+    },
+    {
+      "type": "dot",
+      "x": 7,
+      "y": 220,
+      "r": 3,
+      "color": "#181922"
+    },
+    {
+      "type": "dot",
+      "x": 7,
+      "y": 220,
+      "r": 2,
+      "color": "#565c67"
+    },
+    {
+      "type": "rect",
+      "x": 6,
+      "y": 220,
+      "w": 3,
+      "h": 1,
+      "color": "#181922",
+      "r": 0
+    },
+    {
+      "type": "dot",
+      "x": 108,
+      "y": 220,
+      "r": 3,
+      "color": "#181922"
+    },
+    {
+      "type": "dot",
+      "x": 108,
+      "y": 220,
+      "r": 2,
+      "color": "#565c67"
+    },
+    {
+      "type": "rect",
+      "x": 107,
+      "y": 220,
+      "w": 3,
+      "h": 1,
+      "color": "#181922",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 13,
+      "y": 45,
+      "w": 90,
+      "h": 33,
+      "color": "#565c67",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 48,
+      "y": 49,
+      "label": "CANON",
+      "color": "#f5f3e8"
+    },
+    {
+      "type": "text",
+      "x": 50,
+      "y": 57,
+      "label": "F-73",
+      "color": "#f5f3e8"
+    },
+    {
+      "type": "rect",
+      "x": 18,
+      "y": 65,
+      "w": 80,
+      "h": 1,
+      "color": "#f5f3e8",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 18,
+      "y": 69,
+      "w": 67,
+      "h": 1,
+      "color": "#f5f3e8",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 18,
+      "y": 72,
+      "w": 64,
+      "h": 1,
+      "color": "#f5f3e8",
+      "r": 0
+    },
+    {
+      "type": "dot",
+      "x": 58,
+      "y": 190,
+      "r": 24,
+      "color": "#181922",
+      "z": 1
+    },
+    {
+      "type": "dot",
+      "x": 58,
+      "y": 190,
+      "r": 22,
+      "color": "#4e423a",
+      "z": 2
+    },
+    {
+      "type": "rect",
+      "x": 44,
+      "y": 189,
+      "w": 28,
+      "h": 2,
+      "color": "#565c67",
+      "r": 0
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "020_canon_card-lc-52",
+  "brand": "Canon",
+  "model": "Card LC-52",
+  "year": null,
+  "modelYear": 1979,
+  "type": "Kalkulator",
+  "status": "untested",
+  "power": "1 × bateria guzikowa (typ do sprawdzenia)",
+  "description": "Cienki kalkulator z serii Card. Wyróżnia go okrągły detal pod ekranem i płaska klawiatura.",
+  "model3d": "canon_card-lc-52",
+  "tint": 3,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Czarny, z instrukcją obsługi."
+    }
+  ]
+}

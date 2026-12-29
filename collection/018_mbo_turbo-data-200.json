@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "018_mbo_turbo-data-200",
+  "brand": "MBO",
+  "model": "Turbo Data 200",
+  "year": null,
+  "type": "Databank",
+  "status": "untested",
+  "power": "Bateria (typ i liczba do sprawdzenia)",
+  "description": "Składany notes elektroniczny do prowadzenia terminarza i książki adresowej. Klawiatura literowa ułatwia wpisywanie nazwisk i krótkich notatek.",
+  "model3d": "mbo_turbo-data-200",
+  "tint": 1,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Brakuje jednej śrubki. Menu w języku niemieckim."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/collection.schema.json",
+  "id": "022_privileg_solar-29",
+  "brand": "privileg",
+  "model": "Solar 29",
+  "year": null,
+  "modelYear": 1986,
+  "type": "Kalkulator",
+  "status": "untested",
+  "power": "Panel słoneczny",
+  "description": "Solarny kalkulator kieszonkowy z klawiaturą w czterech kolumnach. Model pojawia się w katalogu Quelle z sezonu 1986–1987.",
+  "model3d": "privileg_solar-29",
+  "tint": 5,
+  "notes": [
+    {
+      "date": "2026-12-29",
+      "text": "Srebrna obudowa."
+    }
+  ]
+}

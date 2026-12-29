@@ -1,0 +1,697 @@
+{
+  "$schema": "../../schemas/model.schema.json",
+  "version": 1,
+  "id": "mbo_visitcard-mc35",
+  "brand": "MBO",
+  "model": "Visitcard MC35",
+  "type": "Kalkulator",
+  "description": "Kalkulator w formacie wizytówki z poziomym ekranem. Klawiatura ma dwie grupy przycisków i funkcję pierwiastka.",
+  "body": {
+    "width": 210,
+    "height": 124,
+    "depth": 5,
+    "color": "#cecebb",
+    "radius": 4
+  },
+  "front": [
+    {
+      "type": "rect",
+      "x": 4,
+      "y": 4,
+      "w": 202,
+      "h": 116,
+      "color": "#fbfae9",
+      "r": 2
+    },
+    {
+      "type": "rect",
+      "x": 6,
+      "y": 6,
+      "w": 198,
+      "h": 62,
+      "color": "#a4a8ae",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 8,
+      "y": 8,
+      "w": 196,
+      "h": 58,
+      "color": "#f5f3e8",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 135,
+      "y": 45,
+      "w": 71,
+      "h": 26,
+      "color": "#f5f3e8",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 18,
+      "y": 14,
+      "w": 111,
+      "h": 35,
+      "color": "#d1d1cb",
+      "r": 3
+    },
+    {
+      "type": "rect",
+      "x": 22,
+      "y": 18,
+      "w": 103,
+      "h": 25,
+      "color": "#181922",
+      "r": 3
+    },
+    {
+      "type": "rect",
+      "x": 24,
+      "y": 20,
+      "w": 99,
+      "h": 21,
+      "color": "#727975",
+      "r": 2
+    },
+    {
+      "type": "rect",
+      "x": 25,
+      "y": 22,
+      "w": 97,
+      "h": 18,
+      "color": "#bcc7ad",
+      "r": 2
+    },
+    {
+      "type": "rect",
+      "x": 118,
+      "y": 36,
+      "w": 2,
+      "h": 2,
+      "color": "#35493e",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 110,
+      "y": 24,
+      "w": 5,
+      "h": 2,
+      "color": "#35493e",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 114,
+      "y": 25,
+      "w": 2,
+      "h": 5,
+      "color": "#35493e",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 114,
+      "y": 31,
+      "w": 2,
+      "h": 5,
+      "color": "#35493e",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 110,
+      "y": 35,
+      "w": 5,
+      "h": 2,
+      "color": "#35493e",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 109,
+      "y": 31,
+      "w": 2,
+      "h": 5,
+      "color": "#35493e",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 109,
+      "y": 25,
+      "w": 2,
+      "h": 5,
+      "color": "#35493e",
+      "r": 0
+    },
+    {
+      "type": "text",
+      "x": 22,
+      "y": 54,
+      "label": "BATTERY POWERED",
+      "color": "#565c67"
+    },
+    {
+      "type": "text",
+      "x": 140,
+      "y": 21,
+      "label": "VISIT CARD",
+      "color": "#565c67"
+    },
+    {
+      "type": "text",
+      "x": 140,
+      "y": 30,
+      "label": "MC35",
+      "color": "#565c67"
+    },
+    {
+      "type": "rect",
+      "x": 135,
+      "y": 43,
+      "w": 69,
+      "h": 2,
+      "color": "#a4a8ae",
+      "r": 0
+    },
+    {
+      "type": "text",
+      "x": 61,
+      "y": 79,
+      "label": "MBO",
+      "color": "#565c67",
+      "sx": 2
+    },
+    {
+      "type": "rect",
+      "x": 11,
+      "y": 70,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 12,
+      "y": 73,
+      "label": "OFF",
+      "color": "#f5f3e8"
+    },
+    {
+      "type": "rect",
+      "x": 32,
+      "y": 70,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 36,
+      "y": 73,
+      "label": "ON",
+      "color": "#f5f3e8"
+    },
+    {
+      "type": "rect",
+      "x": 11,
+      "y": 87,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 14,
+      "y": 90,
+      "label": "M-",
+      "color": "#f5f3e8"
+    },
+    {
+      "type": "rect",
+      "x": 32,
+      "y": 87,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 36,
+      "y": 90,
+      "label": "M+",
+      "color": "#f5f3e8"
+    },
+    {
+      "type": "rect",
+      "x": 11,
+      "y": 104,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 14,
+      "y": 107,
+      "label": "MC",
+      "color": "#f5f3e8"
+    },
+    {
+      "type": "rect",
+      "x": 32,
+      "y": 104,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 36,
+      "y": 107,
+      "label": "MR",
+      "color": "#f5f3e8"
+    },
+    {
+      "type": "rect",
+      "x": 96,
+      "y": 70,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "rect",
+      "x": 102,
+      "y": 73,
+      "w": 1,
+      "h": 1,
+      "color": "#f5f3e8",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 104,
+      "y": 73,
+      "w": 1,
+      "h": 1,
+      "color": "#f5f3e8",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 104,
+      "y": 74,
+      "w": 1,
+      "h": 1,
+      "color": "#f5f3e8",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 103,
+      "y": 75,
+      "w": 1,
+      "h": 1,
+      "color": "#f5f3e8",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 102,
+      "y": 76,
+      "w": 1,
+      "h": 1,
+      "color": "#f5f3e8",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 102,
+      "y": 77,
+      "w": 1,
+      "h": 1,
+      "color": "#f5f3e8",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 104,
+      "y": 77,
+      "w": 1,
+      "h": 1,
+      "color": "#f5f3e8",
+      "r": 0
+    },
+    {
+      "type": "rect",
+      "x": 117,
+      "y": 70,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 121,
+      "y": 71,
+      "label": "√",
+      "color": "#f5f3e8",
+      "sx": 2
+    },
+    {
+      "type": "rect",
+      "x": 96,
+      "y": 87,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 100,
+      "y": 88,
+      "label": "-",
+      "color": "#f5f3e8",
+      "sx": 2
+    },
+    {
+      "type": "rect",
+      "x": 117,
+      "y": 87,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 121,
+      "y": 88,
+      "label": "÷",
+      "color": "#f5f3e8",
+      "sx": 2
+    },
+    {
+      "type": "rect",
+      "x": 96,
+      "y": 104,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 100,
+      "y": 105,
+      "label": "+",
+      "color": "#f5f3e8",
+      "sx": 2
+    },
+    {
+      "type": "rect",
+      "x": 117,
+      "y": 104,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 121,
+      "y": 105,
+      "label": "×",
+      "color": "#f5f3e8",
+      "sx": 2
+    },
+    {
+      "type": "rect",
+      "x": 138,
+      "y": 53,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 142,
+      "y": 54,
+      "label": "7",
+      "color": "#f5f3e8",
+      "sx": 2
+    },
+    {
+      "type": "rect",
+      "x": 159,
+      "y": 53,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 163,
+      "y": 54,
+      "label": "8",
+      "color": "#f5f3e8",
+      "sx": 2
+    },
+    {
+      "type": "rect",
+      "x": 180,
+      "y": 53,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 184,
+      "y": 54,
+      "label": "9",
+      "color": "#f5f3e8",
+      "sx": 2
+    },
+    {
+      "type": "rect",
+      "x": 138,
+      "y": 70,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 142,
+      "y": 71,
+      "label": "4",
+      "color": "#f5f3e8",
+      "sx": 2
+    },
+    {
+      "type": "rect",
+      "x": 159,
+      "y": 70,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 163,
+      "y": 71,
+      "label": "5",
+      "color": "#f5f3e8",
+      "sx": 2
+    },
+    {
+      "type": "rect",
+      "x": 180,
+      "y": 70,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 184,
+      "y": 71,
+      "label": "6",
+      "color": "#f5f3e8",
+      "sx": 2
+    },
+    {
+      "type": "rect",
+      "x": 138,
+      "y": 87,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 142,
+      "y": 88,
+      "label": "1",
+      "color": "#f5f3e8",
+      "sx": 2
+    },
+    {
+      "type": "rect",
+      "x": 159,
+      "y": 87,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 163,
+      "y": 88,
+      "label": "2",
+      "color": "#f5f3e8",
+      "sx": 2
+    },
+    {
+      "type": "rect",
+      "x": 180,
+      "y": 87,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 184,
+      "y": 88,
+      "label": "3",
+      "color": "#f5f3e8",
+      "sx": 2
+    },
+    {
+      "type": "rect",
+      "x": 138,
+      "y": 104,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 142,
+      "y": 105,
+      "label": "0",
+      "color": "#f5f3e8",
+      "sx": 2
+    },
+    {
+      "type": "rect",
+      "x": 159,
+      "y": 104,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 164,
+      "y": 107,
+      "label": ".",
+      "color": "#f5f3e8"
+    },
+    {
+      "type": "rect",
+      "x": 180,
+      "y": 104,
+      "w": 15,
+      "h": 11,
+      "color": "#5e604f",
+      "r": 2,
+      "z": 1
+    },
+    {
+      "type": "text",
+      "x": 184,
+      "y": 105,
+      "label": "=",
+      "color": "#f5f3e8",
+      "sx": 2
+    }
+  ],
+  "back": [
+    {
+      "type": "rect",
+      "x": 5,
+      "y": 5,
+      "w": 200,
+      "h": 114,
+      "color": "#f5f3e8",
+      "r": 2
+    },
+    {
+      "type": "text",
+      "x": 94,
+      "y": 41,
+      "label": "MBO",
+      "color": "#565c67",
+      "sx": 2
+    },
+    {
+      "type": "text",
+      "x": 76,
+      "y": 59,
+      "label": "VISIT CARD MC35",
+      "color": "#565c67"
+    }
+  ]
+}
